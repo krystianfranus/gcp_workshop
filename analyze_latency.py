@@ -11,7 +11,7 @@ with data_path.open(newline="", encoding="utf-8") as file:
     ]
 
 print(f"Response times: {response_times_ms}")
-print(f"Measurement count: {len(response_times_ms)}")
+print(f"Total measurements: {len(response_times_ms)}")
 
 if not response_times_ms:
     raise ValueError("The dataset must contain at least one measurement.")
