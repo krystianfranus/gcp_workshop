@@ -3,8 +3,9 @@
 ## Progress overview
 
 **Current phase:** Phase 0 — Orientation and local foundations (in progress).
-**Next task:** Phase 0 → Rest of Phase 0 → Do: initialize a local Git repository
-and inspect its status before staging files.
+**Next task:** Save the updated learning progress in a local Git commit to
+close today's session. Next session: Phase 0 GitHub repository and pull request
+exercise, starting by checking whether a remote repository already exists.
 
 Use this file as the single progress tracker. Change `- [ ]` to `- [x]` when
 an item is complete. A simple “done” in chat is enough for the assistant to
@@ -211,10 +212,18 @@ you can express the same rule as a SQL filter in BigQuery.
   `add`, `commit`, and a named branch. If you have a GitHub account, create a
   private learning repository when ready, connect it as a remote, and push a
   harmless first commit. Turn on two-factor authentication for the account.
+  Progress: local repository initialized; status, staging, commit, branch,
+  and diff practice complete. Commits: `cae1f7d` (`Init`) and `3049ac2`
+  (`Clarify measurement count label`) on `improve-output`. GitHub setup remains
+  for when the learner is ready.
 - [ ] Make a small change on a feature branch and open a pull request, even if
   you are the only contributor. Review the diff before merging.
-- [ ] Ask an AI assistant to review a proposed diff without editing it. Compare
+  Progress: local change committed on `improve-output`; pull request and merge
+  remain pending.
+- [x] Ask an AI assistant to review a proposed diff without editing it. Compare
   its findings with your own review and run the relevant checks yourself.
+  Completed: review of `3049ac2`; label-only change, no issues found.
+  Learner confirmed this step complete; script execution was confirmed earlier.
 - [ ] Write a short glossary in your own notes: project, region, API, IAM, bucket,
   dataset, service account, container.
 
