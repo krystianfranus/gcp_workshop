@@ -17,8 +17,9 @@ Track completed tasks and your next step in the
 Change `- [ ]` to `- [x]` in the plan, or simply say the task is done in chat.
 No written recap is required.
 
-1. [Prepare your local Python environment](LEARNING_PATH.md#local-python-setup).
-   Use uv to check which Python interpreter runs in the project's `.venv`.
+1. Read the [starting requirements](LEARNING_PATH.md#starting-requirements--before-the-first-exercise)
+   and install the required tools, then [prepare your local Python environment](LEARNING_PATH.md#local-python-setup).
+   Follow the [Phase 0 order](LEARNING_PATH.md#phase-0-order).
 2. Try the [first local exercise](LEARNING_PATH.md#first-local-exercise).
    Predict the count for four sample measurements, then run
    `uv run latency.py` to check it. This runs entirely on your computer.

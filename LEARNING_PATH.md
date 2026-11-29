@@ -3,9 +3,9 @@
 ## Progress overview
 
 **Current phase:** Phase 0 — Orientation and local foundations (in progress).
-**Next task:** Save the updated learning progress in a local Git commit to
-close today's session. Next session: Phase 0 GitHub repository and pull request
-exercise, starting by checking whether a remote repository already exists.
+**Next task (next session):** Phase 0, step 5 — GitHub repository and pull
+request, starting by checking whether a remote repository already exists.
+Today's local Python, Git, and AI review exercises are complete.
 
 Use this file as the single progress tracker. Change `- [ ]` to `- [x]` when
 an item is complete. A simple “done” in chat is enough for the assistant to
@@ -123,6 +123,63 @@ checks; they are there to make sure the skills build on one another.
 **Typical duration:** 1–2 weeks  
 **Cloud account required:** No
 
+#### Starting requirements — before the first exercise
+
+This plan includes progress for the current learner. For a new learner, reset
+all `[x]` boxes to `[ ]` and start here; existing checkmarks are not prerequisites
+that a fresh machine can assume are already satisfied.
+
+Use Windows, macOS, or Linux with permission to install local tools and an
+internet connection for downloads. Use one environment consistently: if using
+WSL, open the project in VS Code's WSL environment and install/run the tools
+there. Do not mix Windows and Linux virtual environments.
+
+| Tool | Purpose and installation | How to verify |
+| --- | --- | --- |
+| Visual Studio Code (VS Code) | Editor and integrated terminal. Follow the [OS-specific setup guide](https://code.visualstudio.com/docs/setup/setup-overview). | Open the project folder and Terminal → New Terminal. Find the version under Help → About (Code → About on macOS). |
+| Microsoft Python extension | Python editing and interpreter selection. Install **Python**, publisher **Microsoft**, from Extensions; see the [Python guide](https://code.visualstudio.com/docs/languages/python). It does not install the Python interpreter. | The command palette offers **Python: Select Interpreter**. |
+| uv | Creates the Python environment and runs exercises. Follow the [installation instructions for your OS](https://docs.astral.sh/uv/getting-started/installation/), then reopen the terminal. | `uv --version` prints a version. |
+| Python 3.13 | Executes the scripts. uv can download it when creating `.venv`; no separate system Python installation is required. See [Python installation with uv](https://docs.astral.sh/uv/guides/install-python/). | After the setup below, `uv run python --version` prints Python 3.13.x. |
+| Git | Local version history. Follow [Installing Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git) for your OS, then reopen the terminal. | `git --version` prints a version. |
+
+Create a `gcp_workshop` folder or obtain a copy of these workshop files, then
+open that folder using **File → Open Folder**. No existing GitHub repository is
+required. The commands below run in the integrated terminal in this folder.
+If a command is not found, complete its installation and reopen the terminal
+before continuing. Shell activation of `.venv` is not required with `uv run`.
+
+Before the first commit, Git also needs an author name and email. Configure
+these locally after `git init` with `git config user.name "YOUR_CHOSEN_NAME"`
+and `git config user.email "YOUR_CHOSEN_EMAIL"`, replacing the placeholders
+on your machine. These values appear in commits; choose an address you are
+comfortable including in history (a GitHub-provided no-reply address is an
+option). Do not paste account details into chat. See [first-time Git setup](https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup).
+
+An AI assistant is used for the collaboration exercise; use your available
+assistant, without requiring both Copilot and Codex or another subscription.
+GitHub account setup is needed only for step 5 below. A browser is sufficient
+for the GitHub interface; the GitHub CLI is not required. Google Cloud accounts,
+billing, `gcloud`, Docker, Terraform, Jupyter, and third-party Python packages
+are not prerequisites for the first local scripts.
+
+#### Phase 0 order
+
+Follow this sequence. The detailed checkboxes below are the progress record;
+this list explains the order rather than introducing another set of tasks.
+
+1. Prepare the tools and local Python environment.
+2. Complete the first response-time counting exercise.
+3. Load synthetic CSV data, validate it, and calculate statistics. Practice
+   asking AI for explanations and checking its suggestions during this work.
+4. Practice local Git: status, staging, commits, branches, diffs, and AI review.
+5. Set up GitHub when ready; publish the learning repository and practice a
+   pull request and review before merging.
+6. Cover the remaining orientation concepts in **Learn**: cloud resources,
+   identities, billing, and experiment versus workflow versus production.
+   Introduce notebooks conceptually; installation waits until an exercise uses one.
+7. Review the exit checks. Unchecked means pending or not yet confirmed, not
+   necessarily failed. Do not repeat completed exercises just to fill a box.
+
 #### Local Python setup
 
 - [x] Complete the setup checks below, including selecting the VS Code interpreter.
@@ -203,33 +260,30 @@ you can express the same rule as a SQL filter in BigQuery.
   that loads synthetic data, checks it, and calculates summary statistics.
   Completed: CSV loading, data validation, and summary statistics in
   `analyze_latency.py`; confirmed by the learner, including invalid-data checks.
-- [ ] Use Copilot and Codex as learning partners from this first exercise. Start
+- [x] Use an AI assistant as a learning partner from this first exercise. Start
   by asking one to explain a concept or propose an approach; then write or
   request one small change and inspect it before running it.
-- [ ] Run `git --version` before the Git exercise. Install Git if the command
-  is missing. Run `git status` in the workspace and, if it reports that
-  this folder is not a repository, initialize it with `git init`. Practice `status`, `diff`,
-  `add`, `commit`, and a named branch. If you have a GitHub account, create a
-  private learning repository when ready, connect it as a remote, and push a
-  harmless first commit. Turn on two-factor authentication for the account.
-  Progress: local repository initialized; status, staging, commit, branch,
-  and diff practice complete. Commits: `cae1f7d` (`Init`) and `3049ac2`
-  (`Clarify measurement count label`) on `improve-output`. GitHub setup remains
-  for when the learner is ready.
-- [ ] Make a small change on a feature branch and open a pull request, even if
-  you are the only contributor. Review the diff before merging.
-  Progress: local change committed on `improve-output`; pull request and merge
-  remain pending.
+- [x] Practice local Git: verify installation, initialize the repository, and
+  use `status`, `diff`, `add`, `commit`, and a named branch.
+  Completed on `improve-output`, including commits `cae1f7d` and `3049ac2`.
+- [ ] Set up a GitHub account when ready, enable two-factor authentication,
+  create a private learning repository, connect the remote, and push the
+  learning history after reviewing which files will be published.
+- [x] Make and commit a small change on a feature branch (`improve-output`).
+- [ ] Open a pull request for the feature branch; review the diff before merging.
 - [x] Ask an AI assistant to review a proposed diff without editing it. Compare
   its findings with your own review and run the relevant checks yourself.
   Completed: review of `3049ac2`; label-only change, no issues found.
   Learner confirmed this step complete; script execution was confirmed earlier.
-- [ ] Write a short glossary in your own notes: project, region, API, IAM, bucket,
-  dataset, service account, container.
+- [ ] Learn the terms project, region, API, IAM, bucket, dataset, service account,
+  and container. Saving a glossary in personal notes is optional.
 
 **Exit check**
 
-- [ ] You can run your Python code from VS Code and from a terminal.
+These are self-checks at the end of the phase, not additional written reports.
+Only confirmed abilities are marked complete; remaining checks are pending.
+
+- [x] You can run your Python code from VS Code and from a terminal.
 - [ ] You can explain how a local commit differs from a GitHub push and pull
   request.
 - [ ] You can explain one AI-generated suggestion you accepted, changed, or
@@ -708,6 +762,34 @@ them. A possible shape later in the course:
 
 Do not create all of these folders in advance. Let the exercises determine
 what the workspace needs.
+
+## Preparation before every new lab
+
+Before assigning a lab, document its required tools and accounts, supported
+OS/environment, official installation instructions, version or command checks
+with expected results, and any project dependencies. Separate required setup
+from optional editor conveniences. Do not assume a tool exists because it was
+mentioned elsewhere. For cloud work, also include the resource, permission,
+cost, authentication, and cleanup review before any action.
+
+| First needed | Preparation to document and verify before the exercise |
+| --- | --- |
+| Phase 0 local scripts | VS Code, Python extension, uv, Python 3.13, Git; instructions above. |
+| Phase 0 GitHub exercise | GitHub account, two-factor authentication, remote and authentication setup; no tokens in files or chat. |
+| Phase 1 cloud setup | Browser, chosen Google identity, reviewed billing terms; install Google Cloud CLI only before its first command. Cloud Code is optional. |
+| Phase 2 authentication | Working `gcloud`, explicit account/project choice and documented local ADC setup. |
+| Phase 3 data labs | Browser/SQL interface and reviewed dataset access; Python libraries only if the chosen lab uses them. |
+| Phase 4 preparation | Existing local Python environment; document any added dependencies and the test command. |
+| Phase 5 ML | Per-lab uv project and scikit-learn, with the installation/checks specified in that phase. |
+| Phase 6 containers | Docker or Podman and a working engine before building; deployment tools and cloud permissions checked separately. |
+| Phase 7 managed ML | Chosen service's current access, pricing and eligibility; SDK only if required by the chosen lab. |
+| Phase 8 infrastructure | Terraform CLI and version check before the first example. |
+| Phase 9 automation | GitHub repository and chosen CI service; document identity and permissions before setup. |
+| Phase 10 capstone | Recheck requirements for the selected project rather than installing every possible tool. |
+
+Jupyter is optional until a notebook exercise is chosen. At that point, include
+its installation and a check that the notebook kernel uses the intended Python
+environment. Installation of later tools is not homework for Phase 0.
 
 ## VS Code and toolset
 

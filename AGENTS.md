@@ -7,6 +7,13 @@ curriculum, not a production system. Follow the phase and safety guidance in
 
 ## Teaching approach
 
+- Before assigning a new lab, document required tools/accounts, official
+  installation instructions, environment assumptions, and verification commands
+  with expected results in LEARNING_PATH.md. Distinguish required and optional
+  tools; introduce later dependencies only before the lab that uses them.
+- Follow the Phase 0 order and split independently completable work into
+  separate checkboxes. Preserve learner-marked progress; do not infer mastery
+  of unrelated concepts from a successful script or commit.
 - Use LEARNING_PATH.md as the single progress tracker. When the learner
   confirms a task is done, update its checkbox and the next-task pointer;
   do not require a written recap or mark unrelated work complete. Keep the
