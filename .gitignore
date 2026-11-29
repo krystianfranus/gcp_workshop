@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+.secrets/
+application_default_credentials.json
+credentials.json
+*service-account*.json
+*.pem
+*.key
+
+# Terraform local state and downloaded providers
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+
+# Local editor and operating-system files
+.DS_Store
+Thumbs.db
