@@ -4,8 +4,15 @@
 
 **Current phase:** Phase 0 — Orientation and local foundations (in progress).
 **Next task (next session):** Phase 0, step 5 — GitHub repository and pull
-request, starting by checking whether a remote repository already exists.
-Today's local Python, Git, and AI review exercises are complete.
+request: commit the updated progress tracker, then publish `main` and
+`improve-output` on the learner's explicit request before opening a pull request.
+The learner confirmed 2FA is enabled and a public repository is created;
+public visibility is their explicit choice. The learner confirmed it was created
+empty. Local remote `origin` is configured as
+`git@github.com:krystianfranus/gcp_workshop.git` (SSH, chosen by the learner);
+The learner confirmed the public SSH key was added to GitHub and the SSH
+authentication test now succeeds in their terminal.
+The local Python, Git, and AI review exercises are complete.
 
 Use this file as the single progress tracker. Change `- [ ]` to `- [x]` when
 an item is complete. A simple “done” in chat is enough for the assistant to
@@ -237,6 +244,52 @@ in Terminal** and check that you get the same count. Change the question to
 You should now see `3`. Check for yourself which measurement changed the count. In Phase 3
 you can express the same rule as a SQL filter in BigQuery.
 
+#### GitHub preparation — Phase 0, step 5
+
+Required now: an existing GitHub account, a browser, internet access, and
+two-factor authentication (2FA). The learner confirmed the account exists.
+Follow GitHub's [2FA setup instructions](https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication).
+Verify in account Settings → Password and authentication that 2FA is enabled;
+keep recovery codes private and outside this repository.
+
+Use the existing local workshop and Git installation in the same environment
+as earlier exercises. No new installation is needed for browser repository
+creation; GitHub CLI and GitHub Desktop are optional and not required.
+For subsequent local steps, `git --version` should print a version,
+`git status --short --branch` should identify the current branch, and
+`git remote` should now print `origin`; `git remote -v` should show
+`git@github.com:krystianfranus/gcp_workshop.git` for fetch and push.
+
+Before verification, add the existing public key through GitHub Settings →
+SSH and GPG keys → New SSH key, selecting **Authentication Key**.
+Use the browser and existing Linux environment; no additional tools are required.
+Locate public-key files with `ls ~/.ssh/*.pub` (expect one or more `.pub` paths).
+Open the chosen `.pub` file locally and copy its complete line into GitHub's
+Key field; use a recognizable title such as `hp-victus`. Never copy the private
+file without `.pub`, or paste key contents into chat. Verify the new entry
+appears in GitHub's SSH key list. Follow the [official key addition guide](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account).
+
+For SSH verification, use the existing SSH client and configured key in the
+learner's terminal; no new key or installation is required at this step.
+`ssh -V` should print the client version. Run `ssh -T git@github.com`:
+expect a greeting with your GitHub username and successful authentication,
+followed by a notice that GitHub provides no shell access (exit code 1 is
+expected). Follow the [official SSH test guide](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection).
+If prompted to trust the host, compare the fingerprint with the official
+guide before accepting. Enter any key passphrase only in the local prompt.
+This verifies authentication, not repository write permissions.
+
+The learner created a public repository and explicitly chose to keep it public.
+For this exercise, use an empty repository named `gcp_workshop` under your personal
+account using GitHub's [repository creation instructions](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository).
+Do not initialize a README, .gitignore, or license: this workshop already has
+local history. Verify the resulting page shows **Public** and the empty
+repository setup instructions. This browser step does not upload local files.
+Before a later push, review tracked files/history and document the selected
+authentication setup using the [existing-code guide](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github).
+Never put authentication tokens in commands, files, or chat. Push and merge
+still require the learner's explicit request.
+
 #### Rest of Phase 0
 
 **Learn**
@@ -266,9 +319,17 @@ you can express the same rule as a SQL filter in BigQuery.
 - [x] Practice local Git: verify installation, initialize the repository, and
   use `status`, `diff`, `add`, `commit`, and a named branch.
   Completed on `improve-output`, including commits `cae1f7d` and `3049ac2`.
-- [ ] Set up a GitHub account when ready, enable two-factor authentication,
-  create a private learning repository, connect the remote, and push the
-  learning history after reviewing which files will be published.
+- [x] Set up a GitHub account. Confirmed by the learner.
+- [x] Enable or confirm two-factor authentication on GitHub. Confirmed by the learner.
+- [x] Create a learning repository on GitHub. Confirmed by the learner;
+  public visibility explicitly chosen instead of private. Learner confirmed it was created empty.
+- [x] Connect the local remote. `origin` added and verified with `git remote -v`.
+- [x] Generate an SSH key locally. Existing key confirmed by the learner.
+- [x] Add the existing public SSH key to the GitHub account. Confirmed by the learner.
+- [x] Verify GitHub SSH authentication. Successful terminal test confirmed by the learner.
+- [x] Review files and history before publication. Confirmed by the learner.
+- [ ] Commit the GitHub setup and review progress updates in `LEARNING_PATH.md`.
+- [ ] Push the learning history on explicit request.
 - [x] Make and commit a small change on a feature branch (`improve-output`).
 - [ ] Open a pull request for the feature branch; review the diff before merging.
 - [x] Ask an AI assistant to review a proposed diff without editing it. Compare
