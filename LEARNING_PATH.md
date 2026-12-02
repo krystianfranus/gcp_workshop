@@ -2,17 +2,25 @@
 
 ## Progress overview
 
-**Current phase:** Phase 0 — Orientation and local foundations (in progress).
-**Next task (next session):** Phase 0, step 5 — GitHub repository and pull
-request: commit the updated progress tracker, then publish `main` and
-`improve-output` on the learner's explicit request before opening a pull request.
-The learner confirmed 2FA is enabled and a public repository is created;
-public visibility is their explicit choice. The learner confirmed it was created
-empty. Local remote `origin` is configured as
-`git@github.com:krystianfranus/gcp_workshop.git` (SSH, chosen by the learner);
-The learner confirmed the public SSH key was added to GitHub and the SSH
-authentication test now succeeds in their terminal.
-The local Python, Git, and AI review exercises are complete.
+**Current phase:** Phase 0 complete, including its exit checks and local review.
+**Session boundary:** The learner chose to finish with a Phase 0 review;
+do not start Phase 1 in this session.
+**Next learning task (a future session):** Confirm whether Google Cloud has
+already been used, then review current Free Trial and Free Tier terms before
+signup or cloud setup. Account, billing, and learning-project status are unknown.
+
+Completed: local Python and CSV analysis, Git/GitHub and the first merged pull
+request, AI review, uv dependency management, a local notebook with Restart and
+Run All, and introductory cloud concepts. Detailed evidence is in Phase 0.
+Continue in Polish with English terminology alongside new concepts, in small steps.
+
+The learner chose a public GitHub repository and SSH remote
+`git@github.com:krystianfranus/gcp_workshop.git`; 2FA and SSH authentication
+were confirmed. The Phase 0 completion changes include the reviewed plan,
+the notebook without saved outputs, `pyproject.toml`, and `uv.lock`.
+The learner authorized publishing these changes through a PR into `main`.
+Check current Git status before later work; future publication requires its
+own explicit request.
 
 Use this file as the single progress tracker. Change `- [ ]` to `- [x]` when
 an item is complete. A simple “done” in chat is enough for the assistant to
@@ -24,7 +32,7 @@ optional: add `— skipped (optional)` or `— not applicable` when appropriate,
 rather than checking an unperformed task. Learning topics and reference links
 are a syllabus, not a separate checklist.
 
-- [ ] [Phase 0 — Orientation and local foundations](#phase-0)
+- [x] [Phase 0 — Orientation and local foundations](#phase-0)
 - [ ] [Phase 1 — Account, billing awareness, and the resource model](#phase-1)
 - [ ] [Phase 2 — Identity, authentication, and secure local development](#phase-2)
 - [ ] [Phase 3 — Cloud Storage and BigQuery foundations](#phase-3)
@@ -99,7 +107,9 @@ alert is **not** a universal spending cap. In particular:
 - Before using trial credit, check which products it covers for your signup
   or upgrade date. Read the exclusions for managed ML in particular.
   [Free Trial terms and restrictions](https://docs.cloud.google.com/free/docs/free-cloud-features#during-the-free-trial)
-- A billing budget sends alerts; it does not automatically stop usage.
+- An alerts-only billing budget sends alerts; it does not automatically stop
+  usage. Any separate spend-control feature must be evaluated for its actual
+  coverage and limitations before relying on it.
 - A product's free-tier allowance can vary by location, usage, and account
   status. Read the current pricing/free-tier page before each lab.
 - Use a dedicated learning project, and avoid storing sensitive or personal
@@ -129,6 +139,42 @@ checks; they are there to make sure the skills build on one another.
 
 **Typical duration:** 1–2 weeks  
 **Cloud account required:** No
+
+#### Scope and completion
+
+Phase 0 establishes enough local tooling, review habits, and vocabulary to
+learn cloud services safely. Its required exercises and exit checks are complete.
+It does not certify independent Python proficiency or cloud administration.
+Short answers confirm the specific concept asked about, not mastery of an
+entire subject. Revisit concepts in later practical work instead of repeating
+completed setup exercises.
+
+| Phase 0 foundation | Where it develops next |
+| --- | --- |
+| CSV, lists, conditions, loops, basic validation | Phase 4: functions, modules, schema handling, and meaningful automated tests. |
+| Notebook cells, kernel, Restart and Run All | Phase 4: tables, plots, and reusable code; Phase 7: cloud notebook environments. |
+| `.venv`, declared dependencies, lockfile | All later Python labs; Phase 5 applies the same habits to ML dependencies. |
+| Local Git, a reviewed PR, and critical use of AI | Phase 4: automated checks; Phase 9: CI/CD and operating practices. |
+| Projects, identities, regions, quotas, and billing vocabulary | Phases 1–2: account/resource inspection and authentication; Phase 3: data services. |
+
+The current examples deliberately use a small synthetic integer-valued CSV.
+They reject invalid input but do not yet provide a general CSV import interface,
+custom error messages for every malformed file, or shared functions between the
+script and notebook. Those are natural Phase 4 improvements, not missing Phase 0
+requirements. No additional framework, cloud service, or paid tool is needed
+to close this phase.
+
+Phase 0 review (2026-12-02): both scripts produced the expected results;
+temporary CSV fixtures confirmed rejection of empty data, negative durations,
+non-numeric values, and a missing column. Notebook code cells executed in order
+in a fresh Python namespace; this review did not start a Jupyter kernel.
+The learner separately confirmed Restart and Run All. The offline uv lockfile
+consistency check passed. A clean-machine installation has not been tested.
+
+Before a later commit, clear saved notebook outputs and execution counts,
+review the diff (including untracked files), and include project metadata and
+the lockfile while keeping `.venv` excluded. This is repository housekeeping,
+not an unfinished learning assessment. No commit or push is implied.
 
 #### Starting requirements — before the first exercise
 
@@ -183,7 +229,8 @@ this list explains the order rather than introducing another set of tasks.
    pull request and review before merging.
 6. Cover the remaining orientation concepts in **Learn**: cloud resources,
    identities, billing, and experiment versus workflow versus production.
-   Introduce notebooks conceptually; installation waits until an exercise uses one.
+   Introduce notebooks conceptually, record dependencies in a uv project,
+   then complete the first local notebook lab.
 7. Review the exit checks. Unchecked means pending or not yet confirmed, not
    necessarily failed. Do not repeat completed exercises just to fill a box.
 
@@ -200,10 +247,13 @@ The first script uses only built-in Python features.
    number. If the command is missing, install uv for your operating system,
    open a new terminal, and repeat the check.
    [Install uv](https://docs.astral.sh/uv/getting-started/installation/)
-2. If this workshop already has a `.venv`, go straight to step 3. On a
-   fresh checkout, run `uv venv --python 3.13` from the workshop folder.
-   This creates `.venv` using Python 3.13. On a machine without that version,
-   uv can download it, so the first setup may need internet access.
+2. For a checkout of this repository with `pyproject.toml` and `uv.lock`, run
+   `uv sync --locked --python 3.13` to create or synchronize `.venv` from the
+   recorded dependencies. Do not initialize a second project. When following
+   the original exercise in an empty folder without project metadata, use
+   `uv venv --python 3.13`; dependency declaration comes before the notebook lab.
+   uv can download Python if needed, so initial setup may require internet.
+   The manifest allows Python 3.13 or newer; these lessons are verified on 3.13.
 3. Run the command below. It should print a path inside this workshop's
    `.venv` and then `True`. Use `uv run` from this folder to run each
    exercise. It selects the environment even in a new terminal.
@@ -237,8 +287,9 @@ for duration in response_times_ms:
 print(slow_count)
 ```
 
-From the workshop folder, run `uv run latency.py`.
-You should see `2`. With the file open in VS Code, choose **Run Python File
+For the original `> 100` example above, run `uv run latency.py` and expect `2`.
+The repository's completed `latency.py` already uses `>= 100` and prints `3`.
+With the file open in VS Code, choose **Run Python File
 in Terminal** and check that you get the same count. Change the question to
 “how many took **at least** 100 ms?” Adjust the comparison and run it again.
 You should now see `3`. Check for yourself which measurement changed the count. In Phase 3
@@ -246,7 +297,11 @@ you can express the same rule as a SQL filter in BigQuery.
 
 #### GitHub preparation — Phase 0, step 5
 
-Required now: an existing GitHub account, a browser, internet access, and
+This setup and the first PR are complete for the current learner. The following
+instructions are retained as a reference for that exercise, not a request to
+create another repository, re-add a key, or repeat the PR.
+
+Required for this step: an existing GitHub account, a browser, internet access, and
 two-factor authentication (2FA). The learner confirmed the account exists.
 Follow GitHub's [2FA setup instructions](https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication).
 Verify in account Settings → Password and authentication that 2FA is enabled;
@@ -290,6 +345,21 @@ authentication setup using the [existing-code guide](https://docs.github.com/en/
 Never put authentication tokens in commands, files, or chat. Push and merge
 still require the learner's explicit request.
 
+For the pull request exercise, use the existing browser and GitHub account;
+no additional installation is needed. Both branches must be published.
+`git branch -vv` should show `origin/main` and `origin/improve-output` as
+their upstreams. On GitHub, select base `main` and compare `improve-output`,
+following the [official pull request guide](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request).
+Review the comparison, enter a title and description, and create the pull
+request. Expect an **Open** pull request with a number and a **Files changed**
+tab. Review that tab before merging; merging is a separate step.
+After review, use **Create a merge commit** → **Merge pull request** →
+**Confirm merge** in the browser. Expect the PR status to change to **Merged**.
+This preserves the existing commits and adds a merge commit; see the
+[official merge guide](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/merging-a-pull-request).
+Before switching branches locally, preserve uncommitted work. Synchronize local
+`main` after merging; this was completed for the first PR, as recorded below.
+
 #### Rest of Phase 0
 
 **Learn**
@@ -328,16 +398,244 @@ still require the learner's explicit request.
 - [x] Add the existing public SSH key to the GitHub account. Confirmed by the learner.
 - [x] Verify GitHub SSH authentication. Successful terminal test confirmed by the learner.
 - [x] Review files and history before publication. Confirmed by the learner.
-- [ ] Commit the GitHub setup and review progress updates in `LEARNING_PATH.md`.
-- [ ] Push the learning history on explicit request.
+- [x] Commit the GitHub setup and review progress updates in `LEARNING_PATH.md`.
+  Confirmed by the learner and verified as commit `e173999`.
+- [x] Push the learning history. Learner confirmed both branches were pushed;
+  local upstream tracking verified for `main` and `improve-output`.
 - [x] Make and commit a small change on a feature branch (`improve-output`).
-- [ ] Open a pull request for the feature branch; review the diff before merging.
+- [x] Open a pull request from `improve-output` into `main`. Confirmed by the learner.
+- [x] Review the pull request diff before merging. Confirmed by the learner.
+- [x] Merge the reviewed pull request into `main` on GitHub. Confirmed by the learner;
+  merge commit `fa3dfc9` fetched from GitHub.
+- [x] Synchronize local `main` after merging, preserving local progress updates.
+  Updated to `origin/main` with fast-forward; tracker changes restored from stash.
 - [x] Ask an AI assistant to review a proposed diff without editing it. Compare
   its findings with your own review and run the relevant checks yourself.
   Completed: review of `3049ac2`; label-only change, no issues found.
   Learner confirmed this step complete; script execution was confirmed earlier.
-- [ ] Learn the terms project, region, API, IAM, bucket, dataset, service account,
-  and container. Saving a glossary in personal notes is optional.
+- [x] Learn the term cloud resource, including a virtual machine. Confirmed by the learner.
+- [x] Learn the term project and distinguish it from a GitHub repository.
+  Learner confirmed understanding and reading the official documentation subsection.
+- [x] Learn the term region. Learner correctly identified the nearer region
+  as generally favorable for lower network latency.
+- [x] Learn the term API. Learner confirmed that a program can use an API
+  without clicking buttons in a browser.
+- [x] Learn the term IAM. Learner correctly identified that using an API
+  does not bypass access permissions.
+- [x] Learn the term bucket. Learner correctly distinguished an uploaded
+  object from the bucket containing it.
+- [x] Learn the term dataset. Learner correctly identified a table within
+  a BigQuery dataset.
+- [x] Learn the term service account. Learner confirmed understanding after
+  a training-job example distinguishing the user's permissions from the
+  runtime service account's permissions.
+- [x] Learn the term container. Learner correctly identified that an image
+  does not execute computations before being run. Docker practice remains in Phase 6.
+- [x] Learn the basic relationship between billing accounts and projects.
+  Learner correctly identified that two projects do not require two billing accounts.
+- [x] Distinguish a personal Google account from a Cloud Identity-managed identity.
+  Learner correctly identified that a managed identity does not automatically
+  grant permission to delete resources.
+- [x] Understand managed services and responsibility boundaries. Learner
+  correctly identified that the customer decides whether to share stored data publicly.
+- [x] Understand on-demand resources. Learner correctly identified that
+  finishing a script does not automatically delete its virtual machine.
+- [x] Understand usage-based billing. Learner correctly identified that
+  closing the browser does not stop charges for a VM that remains running.
+- [x] Understand quotas and distinguish them from budgets.
+  Learner correctly identified that an alerts-only budget does not automatically
+  stop a running VM when spending reaches the budget amount.
+- [x] Understand notebooks conceptually, followed by the local notebook lab below.
+  Learner correctly identified that editing a cell without running it does not
+  update the variable stored in the kernel.
+- [x] Install the local notebook tools and verify the terminal import of ipykernel.
+  Learner confirmed the Jupyter extension and package setup works; ipykernel
+  7.4.0 was also observed in `.venv`. Kernel selection was verified separately below.
+- [x] Distinguish built-in modules, direct dependencies, transitive dependencies,
+  editor extensions, and system tools.
+  Layers covered during the dependency walkthrough; learner correctly identified
+  that locked synchronization restores Python packages, not VS Code extensions.
+- [x] Inventory the existing environment and declare direct dependencies in
+  `pyproject.toml`; generate and inspect `uv.lock`.
+  Environment tree inspected; learner confirmed initialization and dependency
+  addition. Both files verified, with ipykernel 7.4.0 in the dev group.
+- [x] Synchronize from the lockfile and verify the existing scripts and ipykernel.
+  Learner confirmed successful locked synchronization and the expected results
+  from the ipykernel version check and both scripts.
+- [x] Select the notebook kernel and verify it uses the project's `.venv`.
+  Learner confirmed the interpreter, working directory, and CSV existence
+  checks; the saved notebook contains the environment verification cell.
+- [x] Add a Markdown description and run the CSV loading cell in the first
+  local notebook. Learner confirmed completion; saved cells inspected.
+- [x] Add and run notebook cells for data validation and summary statistics.
+  Learner confirmed completion; saved validation and statistics code inspected.
+- [x] Restart the kernel and run all cells in order; verify the same results.
+  Learner confirmed successful Restart and Run All with the expected results.
+- [x] Distinguish an experiment, a repeatable workflow, and production.
+  Learner correctly identified that scheduling a learning notebook does not
+  by itself make it a production system.
+
+Saving a glossary in personal notes is optional.
+
+#### Dependency management — before the first local notebook
+
+Declare dependencies when introducing the first third-party Python package.
+The current learner completed migration from an ad hoc ipykernel installation;
+`pyproject.toml` and `uv.lock` now exist. On a fresh checkout, use step 3 to
+restore the environment rather than repeat initialization in step 2.
+No additional package manager or cloud account is needed.
+Use the existing uv, Git, terminal, and Python 3.13 environment in
+the repository root. `uv --version` must print a version. Official references:
+[uv projects](https://docs.astral.sh/uv/guides/projects/),
+[managing dependencies](https://docs.astral.sh/uv/concepts/projects/dependencies/),
+and [locking and syncing](https://docs.astral.sh/uv/concepts/projects/sync/).
+
+Understand the separate layers:
+
+| Layer | Current examples | Where it is recorded |
+| --- | --- | --- |
+| Python standard library | `csv`, `pathlib` | Included with Python; do not install separately. |
+| Direct Python dependencies | `ipykernel` for notebook execution | `pyproject.toml`, with development tools in the `dev` group. |
+| Transitive Python dependencies | Packages required by ipykernel, such as traitlets | Resolved automatically and recorded with exact versions in `uv.lock`. |
+| Installed environment | Local copies of Python packages | `.venv`; ignored by Git and reconstructed from project files. |
+| Editor extensions | Python, Pylance, Python Debugger, Jupyter, GitHub Pull Requests | Tool requirements in this plan; not Python dependencies. |
+| System tools | VS Code, Git, uv, Python | Setup instructions and version checks in this plan. |
+
+`pyproject.toml` states what the project needs; `uv.lock` records the resolved
+versions, including dependencies of dependencies. A package inventory shows
+what is installed now, not why or who installed it. Do not copy every installed
+package into the direct-dependency list. Use these two project files as the
+dependency source of truth rather than maintaining a second requirements list.
+
+Commands below assume the learner's Linux/WSL shell. For a native Windows
+environment, the explicit interpreter path is `.venv\Scripts\python.exe`
+instead of `.venv/bin/python`; `uv run` avoids that platform-specific path.
+
+1. Inspect before migrating:
+
+   ```sh
+   uv pip list --python .venv/bin/python
+   uv pip tree --python .venv/bin/python
+   ```
+
+   Expect package names and versions, then their dependency relationships.
+   Identify ipykernel and investigate any packages unrelated to the known
+   exercises before synchronization. The original scripts use only the standard
+   library. Do not infer installation history solely from this inventory.
+2. With no existing `pyproject.toml`, initialize a minimal project in the
+   repository root and record the already verified kernel version:
+
+   ```sh
+   uv init --bare --python 3.13
+   uv add --dev "ipykernel==7.4.0"
+   ```
+
+   If a project file already exists, inspect it instead of reinitializing.
+   The exact ipykernel pin preserves the version verified in this learning
+   environment; it can be deliberately updated later. Network access may be
+   needed. Expect `pyproject.toml` and `uv.lock`; inspect any other generated
+   files with `git status --short`. Adding dependencies can modify `.venv`.
+3. Review the project definition and lockfile, then run:
+
+   ```sh
+   uv sync --locked
+   uv tree --locked
+   uv run --locked python -c "import sys, ipykernel; print(sys.executable); print(ipykernel.__version__)"
+   uv run --locked latency.py
+   uv run --locked analyze_latency.py
+   ```
+
+   Expect successful synchronization, a dependency tree including ipykernel,
+   a `.venv` interpreter and version `7.4.0`, count `3` from latency.py, and
+   the same CSV statistics as before. Exact synchronization removes packages
+   not declared by the project, which is why the inventory comes first.
+   A stale lockfile causes `--locked` to fail rather than silently updating it.
+4. Inspect the Git diff. Project metadata and the lockfile belong in version
+   control; `.venv` does not. Commit only when the learner requests it.
+
+For subsequent labs, use `uv add PACKAGE` for a library used by the exercise,
+`uv add --dev PACKAGE` for development tools, and `uv remove` (with `--dev`
+when appropriate) to remove a direct dependency. Explain why each package is
+needed before adding it. Use `uv tree` to inspect relationships and
+`uv sync --locked` to restore the recorded environment. Review and verify
+intentional upgrades separately. Avoid unrecorded pip or notebook `%pip`
+installations in this project. The lockfile covers Python dependencies, not
+datasets, editor extensions, or identical behavior on every operating system.
+
+`uv run` is suitable for everyday development and already uses the lockfile.
+`--locked` adds a consistency check: fail if the lockfile is missing or needs
+updating, instead of changing it automatically. It still permits installing
+recorded packages into `.venv`. New package releases alone do not invalidate
+the lockfile. Use `--locked` for verification and later automated checks;
+omitting it is not inherently a mistake. Synchronizing an existing environment
+is not evidence that installation on a clean machine has been tested.
+
+#### First local notebook — Phase 0, step 6
+
+Purpose: turn the familiar response-time analysis into an interactive document,
+then verify that it works without hidden state from earlier cell executions.
+This is required practice, separate from the completed conceptual introduction.
+
+Required: the existing VS Code, Microsoft Python extension, uv, Python 3.13
+environment in `.venv`, and the repository's synthetic `response_times.csv`.
+Add the **Jupyter** extension published by Microsoft (`ms-toolsai.jupyter`)
+and the `ipykernel` Python package. Follow the official
+[VS Code notebook setup](https://code.visualstudio.com/docs/datascience/jupyter-notebooks)
+and [kernel selection guide](https://code.visualstudio.com/docs/datascience/jupyter-kernel-management).
+See also [uv and Jupyter](https://docs.astral.sh/uv/guides/integration/jupyter/).
+Use the same Linux/WSL environment as the scripts; install the extension in
+that environment if VS Code prompts. Internet is needed for installation.
+No Google account, cloud resources, billing, or additional hardware is required.
+JupyterLab, a standalone Jupyter server, pandas, and plotting libraries are
+not required for this first lab; later dependencies will be introduced separately.
+
+1. Install the Jupyter extension in VS Code. Verify its Extensions entry is
+   enabled and the command palette offers **Jupyter: Create New Jupyter Notebook**.
+2. Complete the dependency-management lab above. The current learner already
+   installed ipykernel once using `uv pip`; do not repeat that ad hoc installation.
+   For a checkout with the project files, restore and verify the environment:
+
+   ```sh
+   uv sync --locked
+   uv run --locked python -c "import sys, ipykernel; print(sys.executable); print(ipykernel.__version__)"
+   ```
+
+   Expect an interpreter path inside this repository's `.venv` and a version
+   number, without an import error. Track dependencies through `pyproject.toml`
+   and `uv.lock` after the migration.
+3. Create a notebook and save it as `analyze_latency.ipynb` in the repository
+   root. Select **Select Kernel → Python Environments** and this project's
+   `.venv`. Verify in a code cell:
+
+   ```python
+   import sys
+   from pathlib import Path
+
+   print(sys.executable)
+   print(Path.cwd())
+   print(Path("response_times.csv").is_file())
+   ```
+
+   Expect the `.venv` interpreter, repository root, and `True`. If the working
+   directory differs, correct it before loading data; do not assume paths are
+   resolved relative to the notebook file.
+4. Add a Markdown cell describing the analysis in English. Split the existing
+   `analyze_latency.py` into cells for CSV loading, validation, and statistics.
+   Keep the script intact. Replace its `Path(__file__).with_name(...)` with
+   `Path("response_times.csv")`: interactive notebook cells do not provide
+   the script's `__file__` variable.
+5. Run the cells top to bottom and compare the measurements, count, average,
+   minimum, and maximum with `.venv/bin/python analyze_latency.py`.
+   Expect matching values.
+6. Restart the kernel, then choose **Run All**. Expect the same results with
+   no missing-variable errors. Explain why this checks for hidden execution
+   order dependencies. Clear outputs before any later Git review; notebook
+   outputs can contain local paths or data. Do not commit automatically.
+
+Notebook learning continues in Phase 4 with exploration and reusable Python
+functions, then in Phase 7 with Google Cloud notebook environments. The local
+lab teaches the document/kernel distinction before adding cloud identity,
+runtime lifecycle, and costs.
 
 **Exit check**
 
@@ -345,13 +643,22 @@ These are self-checks at the end of the phase, not additional written reports.
 Only confirmed abilities are marked complete; remaining checks are pending.
 
 - [x] You can run your Python code from VS Code and from a terminal.
-- [ ] You can explain how a local commit differs from a GitHub push and pull
+- [x] You can explain how a local commit differs from a GitHub push and pull
   request.
-- [ ] You can explain one AI-generated suggestion you accepted, changed, or
+  Learner correctly distinguished local commit, push to origin, and a pull
+  request for branch integration; clarified that opening a PR does not merge it.
+- [x] You can explain one AI-generated suggestion you accepted, changed, or
   rejected, and why.
-- [ ] You can explain why a cloud project is not the same thing as a billing
+  Learner challenged ad hoc package installation and explained that recording
+  dependencies with the project makes setup reproducible for new collaborators.
+- [x] You can explain why a cloud project is not the same thing as a billing
   account.
-- [ ] You know where to look for Python, Git, and VS Code versions on your machine.
+  Learner distinguished separate projects from shared billing; clarified that
+  a billing account covers linked projects and is not their IAM parent.
+- [x] You know where to look for Python, Git, and VS Code versions on your machine.
+  Learner supplied the three version commands; clarified that
+  `uv run --locked python --version` checks this project's interpreter, while
+  bare `python --version` checks the interpreter selected by the shell.
 
 **Useful starting points**
 
@@ -500,6 +807,8 @@ Only confirmed abilities are marked complete; remaining checks are pending.
 
 - Data profiling, schema validation, missing values, duplicates, leakage, and
   train/validation/test splits.
+- Python functions, parameters, return values, imports, and interpreting
+  tracebacks, introduced through the existing analysis before extracting modules.
 - Repeatability: stable inputs, explicit configuration, deterministic steps,
   useful logs, and tests.
 - When to use SQL, local Python, a managed service, or a distributed data
@@ -507,6 +816,12 @@ Only confirmed abilities are marked complete; remaining checks are pending.
 
 **Do**
 
+- [ ] Explore sample data in a notebook with tables and plots. Before the lab,
+  document installation and verification for the selected data/plotting libraries.
+- [ ] Refactor one existing analysis step into a function with explicit inputs
+  and outputs; read an intentional failure's traceback and verify its correction.
+- [ ] Extract reusable preparation functions into a `.py` module, import them
+  from the notebook, and verify a clean-kernel Run All and script execution.
 - [ ] Build a small local data-preparation script that reads a sample, validates
   its schema, produces a cleaned output, and records useful summary metrics.
 - [ ] Add tests for expected schema, missing values, and a known transformation.
@@ -646,6 +961,15 @@ credit covers it for your signup or upgrade date.
 
 - [ ] First map your local workflow to the platform's documented concepts without
   creating a billable resource.
+- [ ] Compare local Jupyter, Colab Enterprise, and Agent Platform Workbench:
+  collaboration, runtime location, IAM, data access, customization, and costs.
+  Older tutorials may call Workbench Vertex AI Workbench; verify current names
+  using the [official notebook comparison](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/notebook-solution).
+- [ ] Select a cloud notebook environment for a small practical lab. Before
+  execution, document required tools, APIs, permissions, resources, current
+  pricing and eligibility, verification results, and cleanup. Create resources
+  only after the learner explicitly requests the specific action; if the lab
+  is unsuitable, record it as skipped with the reason and retain local practice.
 - [ ] Compare a simple Cloud Run deployment of your model with a managed model
   endpoint for the same hypothetical use case.
 - [ ] If and only if a suitable low-cost or no-cost lab is available and the
@@ -837,6 +1161,8 @@ cost, authentication, and cleanup review before any action.
 | --- | --- |
 | Phase 0 local scripts | VS Code, Python extension, uv, Python 3.13, Git; instructions above. |
 | Phase 0 GitHub exercise | GitHub account, two-factor authentication, remote and authentication setup; no tokens in files or chat. |
+| Phase 0 dependency management | Existing uv; inventory packages, introduce pyproject.toml and uv.lock, then verify locked synchronization. |
+| Phase 0 local notebook | Microsoft Jupyter extension and ipykernel in the existing `.venv`; setup and kernel checks in the first notebook lab. |
 | Phase 1 cloud setup | Browser, chosen Google identity, reviewed billing terms; install Google Cloud CLI only before its first command. Cloud Code is optional. |
 | Phase 2 authentication | Working `gcloud`, explicit account/project choice and documented local ADC setup. |
 | Phase 3 data labs | Browser/SQL interface and reviewed dataset access; Python libraries only if the chosen lab uses them. |
@@ -848,11 +1174,16 @@ cost, authentication, and cleanup review before any action.
 | Phase 9 automation | GitHub repository and chosen CI service; document identity and permissions before setup. |
 | Phase 10 capstone | Recheck requirements for the selected project rather than installing every possible tool. |
 
-Jupyter is optional until a notebook exercise is chosen. At that point, include
-its installation and a check that the notebook kernel uses the intended Python
-environment. Installation of later tools is not homework for Phase 0.
+The first local notebook is now part of Phase 0. Install only its Jupyter
+extension and kernel requirements at that point. Installation of later tools
+is not homework for Phase 0.
 
 ## VS Code and toolset
+
+Current learner setup: Python, Pylance, Python Debugger, Jupyter, and GitHub
+Pull Requests are installed. The notebook uses the project's `.venv` with
+ipykernel declared in the dev dependency group. The PR extension is optional;
+GitHub review can also be performed in the browser.
 
 Install tools only when a phase requires them. The likely toolkit is:
 
