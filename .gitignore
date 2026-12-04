@@ -9,6 +9,10 @@ env/
 .ruff_cache/
 .ipynb_checkpoints/
 
+# marimo-generated session snapshots and persistent caches
+**/__marimo__/session/
+**/__marimo__/cache/
+
 # Local configuration and secrets
 .env
 .env.*
