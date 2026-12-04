@@ -2,17 +2,49 @@
 
 ## Progress overview
 
-**Current phase:** Phase 0 complete, including its exit checks and local review.
-**Session boundary:** The learner chose to finish with a Phase 0 review;
-do not start Phase 1 in this session.
-**Next learning task (a future session):** Confirm whether Google Cloud has
-already been used, then review current Free Trial and Free Tier terms before
-signup or cloud setup. Account, billing, and learning-project status are unknown.
+**Current phase:** Phase 1 — Console review complete; budget savings-filter
+verification and CLI setup remain.
+The learner reports basic Google Cloud knowledge and confirmed successful
+Free Trial registration and verification (2026-12-04). At the learner's
+request, the assistant reviewed and summarized the terms. The learner accepted
+Free Trial with a later upgrade only if needed; the existing learning project
+is linked to the trial; the monthly alerts-only budget was created on
+2026-12-04. Its Savings filters need verification because the setup guidance
+mistakenly treated "Savings programmes" as promotional credits. Phase 0
+requirements, exit checks, and local review are complete;
+the optional marimo introduction is closed at the learner's request.
+**Next learning task:** Reopen `learning-monthly-alerts` and verify its Savings
+filters. Then install the Google Cloud CLI (`gcloud`); decide whether the Cloud
+Code extension is useful. Before using the CLI, verify its selected account and
+project. No workloads or other cloud resources need to be created.
+The learner confirmed `My First Project` is linked to the trial.
+The learner corrected the earlier report: signup did create `My First Project`.
+Do not create a duplicate project. The learner describes the environment as
+personal and recognizes the organization that supplies inherited IAM roles;
+the origin of its organization-level setup remains unverified. The English
+interface works. Use English Console labels in future instructions, with
+explanations in Polish. Defer paid upgrade until needed.
+**Session handoff (2026-12-04):** Read `AGENTS.md`, `AI_WORKFLOW.md`, and this
+progress overview before resuming. The budget `learning-monthly-alerts` was
+created with actual-spend thresholds 50/90/100% and billing-role email alerts.
+Before relying on its cost thresholds, verify that Promotions are excluded
+from the Savings filters (see the correction below).
+The read-only Console review of the project, APIs, inherited IAM roles, quotas,
+and billing report is complete. After the budget check, continue with CLI
+installation; do not create workloads. Inspect existing uncommitted changes
+before editing; no commit, push, or merge requested.
+**Notebook choice:** Use marimo in VS Code for future local notebooks; retain
+Jupyter basics for `.ipynb` environments. Learn further marimo features within
+data analysis and ML labs rather than through a separate beginner mini-notebook.
 
 Completed: local Python and CSV analysis, Git/GitHub and the first merged pull
 request, AI review, uv dependency management, a local notebook with Restart and
-Run All, and introductory cloud concepts. Detailed evidence is in Phase 0.
-Continue in Polish with English terminology alongside new concepts, in small steps.
+Run All, and introductory cloud concepts. The marimo introduction covered cells,
+Markdown, reactive dependencies, duplicate-definition and runtime-error recovery,
+a working threshold slider, and script execution. Detailed evidence is in Phase 0.
+Continue in Polish with English terminology alongside new concepts. Give coherent
+tasks with expected results rather than asking for confirmation after each click.
+Break work into smaller steps when a new concept or difficulty warrants it.
 
 The learner chose a public GitHub repository and SSH remote
 `git@github.com:krystianfranus/gcp_workshop.git`; 2FA and SSH authentication
@@ -28,8 +60,9 @@ update the relevant item; no written results or recap are required.
 
 The phase boxes below summarize completion. Check a phase after its applicable
 tasks and exit checks are complete. Optional or conditional tasks remain
-optional: add `— skipped (optional)` or `— not applicable` when appropriate,
-rather than checking an unperformed task. Learning topics and reference links
+optional: replace the checkbox with a plain bullet labeled `Skipped (optional)`
+or `Not applicable` when appropriate, rather than checking an unperformed task
+or leaving it looking pending. Learning topics and reference links
 are a syllabus, not a separate checklist.
 
 - [x] [Phase 0 — Orientation and local foundations](#phase-0)
@@ -637,6 +670,220 @@ functions, then in Phase 7 with Google Cloud notebook environments. The local
 lab teaches the document/kernel distinction before adding cloud identity,
 runtime lifecycle, and costs.
 
+#### Optional notebook comparison — Phase 0, step 6 extension
+
+Approved by the learner on 2026-12-04. Compare the existing Jupyter notebook
+with `analyze_latency_marimo.py` using the same synthetic `response_times.csv`.
+This does not reopen completed Phase 0 requirements. The learner chose marimo
+in VS Code for local notebooks; retain Jupyter basics for `.ipynb` environments.
+The optional introduction is now closed: the learner found further isolated
+beginner exercises too simple and chose to continue learning marimo through
+later curriculum labs. Preserve completed checks below; unconfirmed optional
+items are explicitly skipped and do not block Phase 1.
+
+Required: the existing Linux/WSL environment, uv, Python 3.13, the project
+files, and a browser. Run commands from the repository root so the relative
+CSV path resolves correctly. Internet is needed to download packages.
+No account, cloud resources, billing, or cloud permissions are needed.
+The VS Code marimo extension is optional; the browser editor is sufficient.
+No pandas, SQL extras, or AI subscription is required.
+
+Optional VS Code setup: install the official **marimo** extension,
+identifier `marimo-team.vscode-marimo`, from the
+[Marketplace](https://marketplace.visualstudio.com/items?itemName=marimo-team.vscode-marimo).
+Keep the project in its existing Linux/WSL environment; when using WSL,
+install the extension in that environment if prompted. Save browser edits and
+stop the browser server with Ctrl+C before switching editors for this lab.
+Open `analyze_latency_marimo.py`, then use the command palette action
+**marimo: Open as marimo notebook**. Select the project's `.venv/bin/python`
+with marimo installed; keep using the existing project environment rather than
+creating a separate notebook sandbox. Verify that cells and outputs are shown
+and executing the notebook produces average `115.00 ms` and slow count `2`.
+Additional language/formatting extensions are optional, not prerequisites.
+
+- [x] Open the existing marimo notebook as cells in VS Code.
+  Learner confirmed the extension works; this does not separately confirm all
+  environment verification commands or output comparisons.
+
+##### Beginner practice — creating a code cell (optional Phase 0 extension)
+
+Required setup: the VS Code extension and project environment described above,
+with `analyze_latency_marimo.py` open as a notebook. No new installation,
+account, dependency, or cloud resource is needed. The official extension
+installation link and verification steps are in the preceding setup section.
+
+- [x] Add a code cell at the end of the notebook, enter
+  `print("My first marimo cell")`, and run that cell using its run button.
+  Expect `My first marimo cell` in its output. A cell is an individually
+  executable section of the notebook; its output is the result displayed
+  after execution, not another code cell.
+- [x] Change the message to `My first edited marimo cell`, run the cell again,
+  and save with Ctrl+S. Expect the updated message in the output.
+
+##### Beginner practice — Markdown description (optional Phase 0 extension)
+
+Use the same open notebook, VS Code extension, and project `.venv` as above;
+no new tools, accounts, or packages are required. The existing import cell
+provides `import marimo as mo`; do not duplicate that import in another cell.
+See the official [Markdown output guide](https://docs.marimo.io/guides/outputs/).
+
+- [x] Add a code cell containing the following, run it, and save with Ctrl+S:
+
+  ```python
+  mo.md("""
+  ## About the data
+
+  This notebook analyzes **synthetic response times**.
+  All durations are measured in milliseconds.
+  """)
+  ```
+
+  Expect a heading and bold text instead of literal `##` and `**` markers.
+  Markdown is plain text with formatting markers. `mo` is the existing alias
+  for the marimo library, `md` renders Markdown, and triple quotes delimit a
+  multiline Python string. Unlike `print`, this displays formatted content.
+
+##### Beginner practice — dependent cells (optional Phase 0 extension)
+
+Use the same VS Code marimo notebook and project environment; no additional
+installation or account is required. Keep automatic execution enabled, as in
+the completed threshold exercise. See the official
+[reactive execution guide](https://docs.marimo.io/guides/reactivity/).
+
+- [x] Add and run a code cell with `example_duration_ms = 250`.
+  Add a separate cell with `print(example_duration_ms / 1000)` and run it.
+  Expect `0.25`, the duration in seconds. Change `250` to `500` in the first
+  cell and run only that cell; expect the second cell to display `0.5`
+  automatically. Save the notebook. The second cell depends on the first
+  because it reads the variable defined there. Define this variable in only
+  one cell; the second cell reads it without assigning it again.
+
+##### Beginner practice — duplicate definitions and deleting a cell (optional Phase 0 extension)
+
+Use the same VS Code marimo notebook and project environment, with the
+completed `example_duration_ms = 500` cell and its dependent output cell.
+No additional tools, installation, accounts, or cloud resources are needed.
+The execution guide linked above documents the unique global-name rule.
+
+- [x] Add a temporary code cell containing `example_duration_ms = 900`.
+  Attempt to run it and observe a duplicate-definition error naming
+  `example_duration_ms`. Exact diagnostic wording depends on the editor.
+  Reading a variable in multiple cells is allowed; defining the same global
+  variable in multiple cells is not, regardless of execution order.
+- [x] Delete only that temporary cell using its delete action. Keep the
+  original `example_duration_ms = 500` cell. Rerun the original and dependent
+  output cells if necessary; expect no duplicate error and output `0.5`.
+  Save with Ctrl+S. This also practices removing a notebook cell.
+
+##### Beginner practice — runtime error and recovery (optional Phase 0 extension)
+
+Use the same VS Code marimo notebook, project environment, and existing
+conversion cell `print(example_duration_ms / 1000)`. Keep the input at `500`.
+No additional dependencies, accounts, installation, or cloud resources are
+required. This exercise uses Python's built-in arithmetic and exceptions.
+
+- [x] Temporarily change the conversion cell to
+  `print(example_duration_ms / 0)` and run it. Expect `ZeroDivisionError`:
+  Python cannot divide a number by zero. Read the exception type and the
+  failing line; a runtime error occurs while executing otherwise valid code.
+- [x] Restore `print(example_duration_ms / 1000)`, rerun the cell, and save.
+  Expect `0.5` and no division-by-zero error. No restart or reinstallation
+  should be needed to fix this arithmetic error.
+
+##### Beginner practice — threshold slider (optional Phase 0 extension)
+
+Use the existing VS Code marimo notebook and project environment, including
+the existing `mo` import. No new dependencies, installations, accounts, or
+cloud resources are required. Follow the official
+[interactive elements guide](https://docs.marimo.io/guides/interactivity/).
+
+- [x] Add and run a new code cell:
+
+  ```python
+  threshold_slider = mo.ui.slider(
+      start=0,
+      stop=200,
+      step=10,
+      value=100,
+      label="Slow response threshold (ms)",
+  )
+  threshold_slider
+  ```
+
+  Expect a slider with range 0–200, increments of 10, and initial value 100.
+  Move it, then return it to 100 and save. The last expression displays the
+  control; creating it alone does not connect it to the existing count.
+- [x] In the existing threshold cell, replace `threshold_ms = 100` with
+  `threshold_ms = threshold_slider.value` and run it. Do not define
+  `threshold_ms` in another cell. The UI element is created in one cell and
+  its value read in another. Move the slider to 100, 120, and 200; expect slow
+  counts 2, 1, and 0 respectively, with average 115.00 unchanged. Restore 100
+  and save.
+- Skipped (optional): Update the notebook's introductory description to explain
+  the slider. This was not needed to complete the Phase 0 exercise.
+
+- **Skipped (optional):** Build a separate independently authored beginner notebook — skipped
+  (optional, by learner choice). Practice independent notebook work in later
+  data-analysis and ML labs instead. Document preparation before those labs.
+
+Setup follows the official [marimo installation guide](https://docs.marimo.io/getting_started/installation/)
+and [quickstart](https://docs.marimo.io/getting_started/quickstart/).
+Marimo is recorded in the existing development dependency group and lockfile.
+The initial addition uses `uv add --dev marimo`; for this prepared checkout,
+restore the recorded environment instead:
+
+```sh
+uv sync --locked
+uv run --locked marimo --version
+uv run --locked python -c "import sys; from pathlib import Path; print(sys.executable); print(Path('response_times.csv').is_file())"
+```
+
+Expect a marimo version, an interpreter inside this project's `.venv`, and
+`True`. If any check fails, resolve it before opening the notebook.
+
+- **Skipped (optional):** Run the setup verification commands above and check their expected outputs
+  — skipped (optional comparison; separate command checks not confirmed).
+- [x] Open `uv run --locked marimo edit analyze_latency_marimo.py`.
+  The terminal starts a local server; open the local URL it prints if the
+  browser does not open automatically. Expect editable code cells and outputs.
+  Learner confirmed seeing the code and average `115.00 ms` in the browser.
+- **Skipped (optional):** Compare baseline results with the existing Jupyter notebook or
+  `uv run --locked python analyze_latency.py` — skipped (optional; direct
+  comparison not confirmed, although expected marimo outputs were confirmed).
+  Reference results: measurements `[80, 100, 120, 160]`,
+  count `4`, average `115.00 ms`, minimum `80 ms`, maximum `160 ms`.
+  The additional threshold cell starts at `100`; strictly greater (`>`) means
+  there are `2` slow responses. Exactly `100` is not counted.
+- [x] In the browser editor, change only `threshold_ms = 100` to
+  `threshold_ms = 200`, then run that cell using its run button.
+  In the default automatic execution mode, the dependent count becomes `0`
+  without manually running its cell. The independent average stays `115.00 ms`.
+  Restore `100` and run the cell again; expect `2`.
+- [x] Save the notebook, stop the local server with Ctrl+C, and run
+  `uv run --locked python analyze_latency_marimo.py` from the repository root.
+  Expect the same baseline statistics and slow count `2` after restoring `100`.
+  Learner confirmed all listed script outputs, including average `115.00 ms`
+  and slow count `2`.
+- [x] Decide whether to use marimo for future local notebooks or retain Jupyter
+  as the main tool. A short chat confirmation is enough; no written recap.
+  Learner chose marimo, completed the practical introduction above, then chose
+  to continue developing notebook skills within later labs and move to Phase 1.
+
+Reactive execution means marimo tracks which cells depend on variables from
+other cells. Each global variable is defined in one cell; names beginning
+with `_` are local to a cell. Loading and validation share a cell here so
+statistics cannot run on data that failed validation. The editor manages the
+`@app.cell` wrappers and function arguments in the saved Python file; learning
+decorators is not a prerequisite for this exercise.
+See [execution rules and limitations](https://docs.marimo.io/guides/reactivity/).
+External file changes and mutations of objects are not automatically tracked
+like reassignment of a variable; rerun the loading cell after changing the CSV.
+Reactivity alone does not guarantee reproducible external data or random results.
+
+Cleanup: stop the local server; no cloud cleanup is needed. Before any future
+commit, inspect `git status` and exclude generated session/output files.
+Keep the original Jupyter notebook as the comparison reference.
+
 **Exit check**
 
 These are self-checks at the end of the phase, not additional written reports.
@@ -677,6 +924,121 @@ Only confirmed abilities are marked complete; remaining checks are pending.
 **Typical duration:** 1–2 weeks  
 **Cloud account required:** Yes, when you are ready to start cloud labs
 
+#### Preparation — terms review before signup
+
+Required: a browser and internet on the existing computer; no installation,
+Google Cloud account, CLI, or permissions are needed for this reading task.
+Open the official [Free Trial and Free Tier terms](https://docs.cloud.google.com/free/docs/free-cloud-features).
+Verification is browser-based: the page should display the Free Trial,
+eligibility, signup, restrictions, and Free Tier sections; no terminal command
+is needed. No resources are created, costs incurred, or cleanup required.
+
+Reviewed on 2026-12-04: eligible new users receive $300 for 90 days. The
+non-billable Free Trial does not automatically become a paid account; manual
+upgrade enables charges for uncovered usage. Signup requires a valid payment
+method and may place a temporary authorization hold. Free Tier means specified
+monthly allowances for selected products, not unlimited free cloud use.
+Credit exclusions apply: the current terms exclude Gemini platform (formerly
+Gemini Enterprise Agent Platform / Vertex AI) for signups or paid upgrades
+on or after 2026-11-16, as well as Gemini API in AI Studio costs.
+Recheck terms before signup and each cloud lab. The learner decides when to
+register; payment information is entered only on Google's site.
+
+Expected result: distinguish the time-limited trial credit from monthly free
+allowances and understand when paid usage becomes possible. On 2026-12-04 the
+learner requested an assistant summary instead of independent reading; the
+summary was supplied with a Free Trial recommendation and a later optional
+paid upgrade. The learner accepted this route and requested signup instructions.
+Registration and trial verification were subsequently confirmed. Basic knowledge reported by the
+learner does not complete the Phase 1 practical tasks or exit checks.
+
+#### Preparation — Free Trial registration
+
+Required: a browser with internet, a Google account with an email address,
+and a supported valid payment method entered only on Google's site. Use the
+existing computer; no CLI, extension, or package installation is required.
+If needed, follow [Google account creation](https://support.google.com/accounts/answer/27441).
+Use the [official signup FAQ](https://cloud.google.com/signup-faqs) and
+[Free Trial entry page](https://cloud.google.com/free). Confirm eligibility:
+no earlier trial and no prior paying use of Google Cloud, Maps Platform, or
+Firebase. Select the correct identity and accurate country/profile details.
+Review the offer before confirming Free Trial, not paid-account activation.
+
+Signup creates a trial billing account, a payments profile, and an initial
+project (documented defaults: My Billing Account and My First Project).
+The registering identity receives administrative access; no existing cloud
+IAM role is required for this personal signup. Do not deploy tutorial resources.
+Trial usage consumes credit according to service pricing; this step deploys
+no workloads. Payment verification may place a temporary authorization hold.
+Paid upgrade is deferred. No resource cleanup is needed for this signup-only
+step; if abandoning the trial, use the official
+[billing closure instructions](https://docs.cloud.google.com/billing/docs/how-to/close-or-reopen-billing-account).
+Without upgrade, trial expiry stops resources and later deletes trial resources.
+
+Verification: in Console → Billing → account overview, expect Free Trial
+status and remaining credit/time (initial offer: $300 and 90 days). Labels may
+vary by language. No terminal command is needed. The learner confirmed this
+verification; the existing project's billing link and budget are covered below.
+
+#### Preparation — verify the existing learning project
+
+The learner confirmed that signup created `My First Project`; this replaces
+previous instructions to create `gcp-workshop`. The learner selected the
+existing project and confirmed its link to the trial. Renaming was not needed.
+
+Required: the existing browser, internet, and the same Google identity and
+verified Free Trial billing account. No installation or CLI command is needed.
+Follow [project billing](https://docs.cloud.google.com/billing/docs/how-to/modify-project).
+Select `My First Project` in the top bar, then open Billing to inspect the
+linked account and its Free Trial status. Use existing project/billing viewing
+access; if denied, report the error rather than changing IAM roles.
+Expected result: the selected project is linked to the existing trial account.
+If no account is linked, report that state before continuing.
+
+This step is read-only: no new resources, billing changes, API enablement,
+costs, or cleanup. Keep the existing project for subsequent learning tasks.
+Future compute, storage, and queries may consume credit or incur charges
+according to service terms and account status. Paid upgrade remains deferred.
+
+#### Preparation — monthly budget alerts
+
+Required: the existing browser, internet, Google identity, and trial billing
+account linked to `My First Project`. No installation or CLI command is needed.
+Official [budget instructions](https://docs.cloud.google.com/billing/docs/how-to/budgets)
+were reviewed on 2026-12-04. Use existing Billing Account Administrator access
+(or Billing Account Costs Manager); do not change IAM if access is denied.
+
+Proposed exercise: Billing → Budgets & alerts → Create budget; choose
+alerts-only if offered. Name: `learning-monthly-alerts`. Period: monthly;
+scope: all projects and all services on this personal learning billing account,
+without label filters. Under **Savings**, leave **Savings programs** selected.
+Expand **Other savings**, deselect **Promotions** specifically, and leave
+Free Tier and other intended savings selected. Google Cloud classifies
+promotional credits under **Other savings**, not **Savings programs**; see the
+official [budget scope documentation](https://docs.cloud.google.com/billing/docs/how-to/budgets#budget-scope).
+This changes budget calculations only, not the credit actually applied to the bill.
+Suggested specified target: 20 PLN if displayed currency is PLN, or 5 USD if
+USD; these are conservative teaching thresholds, not an exchange-rate claim
+or an authorized spending allowance. For another currency, agree a target
+before saving. Actual-spend alerts: 50%, 90%, 100%. Enable email to billing
+administrators/users; verify the learner is a recipient through their billing
+role. No Pub/Sub, Monitoring channels, or automation needed.
+
+Scope/cost: creates one budget configuration; deploys no billable workload and
+requires no trial upgrade. Alerts do not cap spending or stop resources, and
+usage reports/notifications can be delayed. No deliberate spending to test it.
+Verification: after Finish, reopen the saved budget and check scope, currency,
+amount, excluded Promotions, thresholds, and email delivery option. Initial
+zero spend is expected for an unused account; no immediate email is required.
+Keep the budget for later labs. If no longer needed, delete only this budget
+from Budgets & alerts; deletion removes alerts, not underlying resources or costs.
+Created on 2026-12-04. The learner reviewed settings before saving and
+confirmed creation; the saved budget has not been reopened post-creation.
+The earlier guidance incorrectly said to deselect **Savings programs** and
+leave **Other savings** selected. The saved budget may therefore include Free
+Trial promotional credits in its cost calculation. Reopen it and verify or
+correct these Savings filters before relying on its thresholds.
+
 **Learn**
 
 - A project contains service resources. In an organization, optional folders
@@ -688,22 +1050,40 @@ Only confirmed abilities are marked complete; remaining checks are pending.
 
 **Do**
 
-- [ ] Read the current Free Trial and Free Tier terms before signup. Decide
-  yourself whether and when to enter payment details.
-- [ ] Create one clearly named, dedicated learning project only after reviewing
-  signup terms. Do not use a work or production project.
-- [ ] Add a billing budget with conservative alert thresholds and learn what it
-  does **not** do.
-- [ ] Inspect the project, enabled APIs, IAM page, quotas, and billing reports in
-  the Console without creating unnecessary services.
+- [x] Review current Free Trial and Free Tier terms through the assistant's
+  sourced summary, as requested by the learner (2026-12-04).
+- [x] Choose Free Trial initially, with paid upgrade only when needed.
+  Learner accepted this route and requested registration instructions (2026-12-04).
+- [x] Complete Free Trial registration and verify status, credit, and expiry
+  in the billing overview. Learner confirmed the step works (2026-12-04).
+  Paid upgrade remains deferred.
+- [x] Switch the Google Cloud interface to English (learner confirmed success).
+- [x] Confirm a personal project exists: learner identified the automatically
+  created `My First Project`, correcting the earlier report of no projects.
+- Not applicable: manually create another learning project; use the existing
+  empty personal project instead.
+- [x] Select `My First Project` and verify its link to the Free Trial billing
+  account. Learner explicitly confirmed the association (2026-12-04).
+- [x] Add a billing budget with conservative alert thresholds and learn what it
+  does **not** do. Learner confirmed creation on 2026-12-04; it sends actual-spend
+  email alerts at 50/90/100% and does not cap or stop spending.
+- [ ] Reopen `learning-monthly-alerts` and verify its Savings filters. Include
+  Savings programs; under Other savings, exclude Promotions while retaining
+  Free Tier and other intended savings. The previous chat guidance confused
+  these categories; see the official budget scope documentation above.
+- [x] Inspect the project, enabled APIs, IAM page, quotas, and billing reports in
+  the Console without creating unnecessary services. Saw 23 enabled APIs, IAM
+  roles inherited from the recognized organization, and the quota list. The
+  current-month report showed no recorded costs and insufficient history to
+  forecast; billing data may be delayed.
 - [ ] Install the Google Cloud CLI (`gcloud`) and the Cloud Code extension if
   useful. Confirm the selected account and project before running commands.
 
 **Exit check**
 
 - [ ] You can identify which project a command or Console action targets.
-- [ ] You can find the billing account, budget, IAM page, and enabled APIs.
-- [ ] You understand that budget alerts are notifications, not a hard spend limit.
+- [x] You can find the billing account, budget, IAM page, and enabled APIs.
+- [x] You understand that budget alerts are notifications, not a hard spend limit.
 
 **Useful starting points**
 

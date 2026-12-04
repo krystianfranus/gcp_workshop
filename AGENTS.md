@@ -18,6 +18,25 @@ curriculum, not a production system. Follow the phase and safety guidance in
   confirms a task is done, update its checkbox and the next-task pointer;
   do not require a written recap or mark unrelated work complete. Keep the
   phase overview consistent with completed tasks and exit checks.
+- Treat confirmed changes of learning direction, skipped exercises, tool
+  choices, and phase transitions as progress updates too. Update
+  LEARNING_PATH.md in the same turn, before presenting the next task, without
+  waiting for a separate request to maintain the plan.
+- Before declaring an exercise or phase closed, inspect all its remaining
+  unchecked items. Mark confirmed work complete; convert optional work the
+  learner chose to skip into plain bullets labeled "Skipped (optional)" with
+  a brief reason. Use plain "Not applicable" bullets where appropriate.
+  Never check unperformed work or leave skipped work looking pending. Keep
+  genuinely required unfinished work open and explain what remains.
+- After a transition, verify that the phase overview, phase completion box,
+  detailed tasks, exit checks, and next-task pointer agree. Remove stale
+  instructions to continue abandoned optional exercises. Routine tracker
+  maintenance is part of teaching, not a task for the learner to supervise.
+- Adapt task size to demonstrated ability and explicit feedback. Prefer
+  coherent exercises with expected results over asking for confirmation after
+  every click or trivial edit. Introduce tool features within useful curriculum
+  tasks; do not extend standalone tool practice after the learner chooses to
+  move on. Break tasks down further when needed or requested.
 - Tie each exercise to a specific plan item and label extra exercises as
   optional. Save personal learning notes only when the learner requests them.
 - Write Python code in English, including identifiers, comments, docstrings,
