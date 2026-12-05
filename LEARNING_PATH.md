@@ -2,37 +2,31 @@
 
 ## Progress overview
 
-**Current phase:** Phase 1 — Console review complete; budget savings-filter
-verification and CLI setup remain.
-The learner reports basic Google Cloud knowledge and confirmed successful
-Free Trial registration and verification (2026-12-04). At the learner's
-request, the assistant reviewed and summarized the terms. The learner accepted
-Free Trial with a later upgrade only if needed; the existing learning project
-is linked to the trial; the monthly alerts-only budget was created on
-2026-12-04. Its Savings filters need verification because the setup guidance
-mistakenly treated "Savings programmes" as promotional credits. Phase 0
-requirements, exit checks, and local review are complete;
-the optional marimo introduction is closed at the learner's request.
-**Next learning task:** Reopen `learning-monthly-alerts` and verify its Savings
-filters. Then install the Google Cloud CLI (`gcloud`); decide whether the Cloud
-Code extension is useful. Before using the CLI, verify its selected account and
-project. No workloads or other cloud resources need to be created.
-The learner confirmed `My First Project` is linked to the trial.
-The learner corrected the earlier report: signup did create `My First Project`.
-Do not create a duplicate project. The learner describes the environment as
-personal and recognizes the organization that supplies inherited IAM roles;
-the origin of its organization-level setup remains unverified. The English
-interface works. Use English Console labels in future instructions, with
-explanations in Polish. Defer paid upgrade until needed.
-**Session handoff (2026-12-04):** Read `AGENTS.md`, `AI_WORKFLOW.md`, and this
-progress overview before resuming. The budget `learning-monthly-alerts` was
-created with actual-spend thresholds 50/90/100% and billing-role email alerts.
-Before relying on its cost thresholds, verify that Promotions are excluded
-from the Savings filters (see the correction below).
-The read-only Console review of the project, APIs, inherited IAM roles, quotas,
-and billing report is complete. After the budget check, continue with CLI
-installation; do not create workloads. Inspect existing uncommitted changes
-before editing; no commit, push, or merge requested.
+**Current phase:** Phase 3 complete — Cloud Storage and BigQuery foundations.
+Phases 0–3 and their applicable exit checks are complete (2026-12-05).
+**Next learning task:** Begin Phase 4 — data preparation and repeatable
+analysis — in a later session. The learner chose not to start it on 2026-12-05.
+Prepare any new tools and verification steps before assigning its first lab.
+
+**Environment:** The learner uses the existing `My First Project`, created at
+Free Trial signup and linked to the trial billing account. Do not create a
+duplicate project or upgrade to paid billing without a specific request. The
+monthly `learning-monthly-alerts` budget has 50/90/100% actual-spend email
+thresholds and verified Savings filters; it is an alert, not a spending cap.
+The learner recognizes the organization shown in inherited IAM roles, though
+the origin of its setup is unverified. Use English Console labels and explain
+in Polish. No Cloud Storage bucket or persistent BigQuery table was created
+in Phase 3.
+
+**Session handoff (2026-12-05):** Read `AGENTS.md`, `AI_WORKFLOW.md`, and this
+overview before resuming. CLI installation, active account/project selection,
+local ADC, and the Phase 1 Console review were confirmed. During `gcloud init`,
+the optional Compute Engine region/zone lookup reported `SERVICE_DISABLED`;
+no API activation is needed for completed work. The learner used BigQuery
+public and synthetic data with a 50 MB per-query cap and confirmed Phase 3
+SQL ability. Explain briefly why each new exercise matters before giving its
+steps. Inspect uncommitted changes before editing; no commit, push, or merge
+was requested for the current plan changes.
 **Notebook choice:** Use marimo in VS Code for future local notebooks; retain
 Jupyter basics for `.ipynb` environments. Learn further marimo features within
 data analysis and ML labs rather than through a separate beginner mini-notebook.
@@ -66,9 +60,9 @@ or leaving it looking pending. Learning topics and reference links
 are a syllabus, not a separate checklist.
 
 - [x] [Phase 0 — Orientation and local foundations](#phase-0)
-- [ ] [Phase 1 — Account, billing awareness, and the resource model](#phase-1)
-- [ ] [Phase 2 — Identity, authentication, and secure local development](#phase-2)
-- [ ] [Phase 3 — Cloud Storage and BigQuery foundations](#phase-3)
+- [x] [Phase 1 — Account, billing awareness, and the resource model](#phase-1)
+- [x] [Phase 2 — Identity, authentication, and secure local development](#phase-2)
+- [x] [Phase 3 — Cloud Storage and BigQuery foundations](#phase-3)
 - [ ] [Phase 4 — Data preparation and repeatable analysis](#phase-4)
 - [ ] [Phase 5 — Machine learning fundamentals and a local baseline](#phase-5)
 - [ ] [Phase 6 — Containers and a first deployment](#phase-6)
@@ -887,7 +881,8 @@ Keep the original Jupyter notebook as the comparison reference.
 **Exit check**
 
 These are self-checks at the end of the phase, not additional written reports.
-Only confirmed abilities are marked complete; remaining checks are pending.
+Only confirmed abilities are marked complete; all Phase 0 exit checks below
+are complete for this learner.
 
 - [x] You can run your Python code from VS Code and from a terminal.
 - [x] You can explain how a local commit differs from a GitHub push and pull
@@ -923,6 +918,10 @@ Only confirmed abilities are marked complete; remaining checks are pending.
 
 **Typical duration:** 1–2 weeks  
 **Cloud account required:** Yes, when you are ready to start cloud labs
+
+**Completion (2026-12-05):** Applicable tasks and exit checks are complete.
+The preparation steps below record the completed setup; they are reference
+material, not instructions to create another project, budget, or login.
 
 #### Preparation — terms review before signup
 
@@ -1000,6 +999,55 @@ costs, or cleanup. Keep the existing project for subsequent learning tasks.
 Future compute, storage, and queries may consume credit or incur charges
 according to service terms and account status. Paid upgrade remains deferred.
 
+#### Preparation — local CLI installation
+
+Required: internet, the existing VS Code terminal, and local installation
+permission (`sudo` for apt). The inspected workspace runs Ubuntu 24.04;
+`gcloud` was not on PATH on 2026-12-05. Use the same Linux/WSL environment as
+the project, outside `.venv`; if using another OS, choose its instructions.
+No Google login is required for installation and the version check.
+
+Follow the official [installation guide](https://docs.cloud.google.com/sdk/docs/install-sdk)
+Debian/Ubuntu section (reviewed 2026-12-05): install `ca-certificates`, `gnupg`,
+and `curl`, import Google's repository key, add its apt repository once
+(avoid duplicate entries), update apt and install `google-cloud-cli`.
+These are system tools, not Python project dependencies.
+
+Run `gcloud --version`; expect a version listing including `Google Cloud SDK`.
+Cloud Code is optional. Login and existing-project selection follow separately;
+Application Default Credentials are introduced in Phase 2.
+No cloud resources, API enablement, cloud IAM permissions, resource charges,
+or cloud cleanup are involved. To uninstall the apt package later, use
+`sudo apt-get remove google-cloud-cli`.
+
+#### Preparation — CLI account and project selection
+
+Required: the installed CLI, internet, the existing VS Code terminal, and the
+Google identity used for the Free Trial. Use the same Linux/WSL environment as
+the installation. In the Console project selector, note the **project ID** of
+`My First Project`; the display name and project ID can differ. No new project,
+additional package, or Cloud Code extension is needed.
+
+Follow the official [initialization guide](https://docs.cloud.google.com/sdk/docs/initialize):
+run `gcloud init`, sign in through Google's browser flow, and select the
+existing project by its ID. If the terminal cannot launch a browser, use
+`gcloud init --console-only` and follow the displayed instructions locally.
+Do not share authorization codes, tokens, or account details in chat. If
+prompted for a default Compute Engine region or zone, leave it unset for now.
+
+Verify locally with `gcloud auth list` and `gcloud config list`. Expect the
+Free Trial identity to be active and `project` to equal the existing project's
+ID shown in the Console. If a different project is active, select the existing
+ID with `gcloud config set project PROJECT_ID` and verify again. Do not select
+by the display name. [Account list](https://docs.cloud.google.com/sdk/gcloud/reference/auth/list)
+and [configuration list](https://docs.cloud.google.com/sdk/gcloud/reference/config/list)
+document these checks.
+
+This changes local CLI credentials and configuration, and may read the project
+list. It creates no cloud resources, enables no APIs, changes no IAM or billing,
+and has no cloud usage cost or cleanup. Local credentials remain on the
+learner's machine; ADC for local code is a later Phase 2 task.
+
 #### Preparation — monthly budget alerts
 
 Required: the existing browser, internet, Google identity, and trial billing
@@ -1033,11 +1081,9 @@ zero spend is expected for an unused account; no immediate email is required.
 Keep the budget for later labs. If no longer needed, delete only this budget
 from Budgets & alerts; deletion removes alerts, not underlying resources or costs.
 Created on 2026-12-04. The learner reviewed settings before saving and
-confirmed creation; the saved budget has not been reopened post-creation.
+confirmed creation; reopening and filter verification were confirmed on 2026-12-05.
 The earlier guidance incorrectly said to deselect **Savings programs** and
-leave **Other savings** selected. The saved budget may therefore include Free
-Trial promotional credits in its cost calculation. Reopen it and verify or
-correct these Savings filters before relying on its thresholds.
+leave **Other savings** selected. The learner confirmed the corrected filters on 2026-12-05; verification is complete.
 
 **Learn**
 
@@ -1067,21 +1113,28 @@ correct these Savings filters before relying on its thresholds.
 - [x] Add a billing budget with conservative alert thresholds and learn what it
   does **not** do. Learner confirmed creation on 2026-12-04; it sends actual-spend
   email alerts at 50/90/100% and does not cap or stop spending.
-- [ ] Reopen `learning-monthly-alerts` and verify its Savings filters. Include
+- [x] Reopen `learning-monthly-alerts` and verify its Savings filters. Include
   Savings programs; under Other savings, exclude Promotions while retaining
   Free Tier and other intended savings. The previous chat guidance confused
   these categories; see the official budget scope documentation above.
+  Completion confirmed by the learner on 2026-12-05.
 - [x] Inspect the project, enabled APIs, IAM page, quotas, and billing reports in
   the Console without creating unnecessary services. Saw 23 enabled APIs, IAM
   roles inherited from the recognized organization, and the quota list. The
   current-month report showed no recorded costs and insufficient history to
   forecast; billing data may be delayed.
-- [ ] Install the Google Cloud CLI (`gcloud`) and the Cloud Code extension if
-  useful. Confirm the selected account and project before running commands.
+- [x] Install Google Cloud CLI (`gcloud`) and verify `gcloud --version`.
+  Learner confirmed completion on 2026-12-05.
+- Optional: Cloud Code extension; unnecessary for this CLI exercise.
+- [x] Configure the CLI and verify the selected account and existing project
+  before cloud commands. Learner confirmed the active account and project ID
+  match Console on 2026-12-05. The disabled Compute Engine API only prevented
+  its optional region/zone lookup and does not require activation.
 
 **Exit check**
 
-- [ ] You can identify which project a command or Console action targets.
+- [x] You can identify which project a command or Console action targets.
+  Learner compared the CLI project ID with the intended Console project.
 - [x] You can find the billing account, budget, IAM page, and enabled APIs.
 - [x] You understand that budget alerts are notifications, not a hard spend limit.
 
@@ -1099,6 +1152,95 @@ correct these Savings filters before relying on its thresholds.
 
 **Typical duration:** 1–2 weeks
 
+**Completion (2026-12-05):** Applicable tasks and exit checks are complete.
+The preparation steps below record the completed local setup and checks;
+do not repeat authentication unless a later task requires it.
+
+#### Preparation — local Application Default Credentials
+
+Required: the installed and configured Google Cloud CLI, the same Linux/WSL
+terminal used in Phase 1, internet, and the Google identity used for the Free
+Trial. No new cloud project, service account, Python package, or API activation
+is needed. Follow Google's [local ADC setup](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment):
+run `gcloud auth application-default login` and select the intended identity
+in the browser. Do not set `GOOGLE_APPLICATION_CREDENTIALS` for this flow.
+
+Verification: the command should report that credentials were saved locally.
+Run `test -f "$HOME/.config/gcloud/application_default_credentials.json" && echo "ADC file exists"`;
+expect `ADC file exists`. Do not print, open in chat, or commit this file:
+it contains a refresh token. The file is outside the workshop repository.
+The `gcloud init` login and local ADC are separate credential stores;
+see [ADC overview](https://docs.cloud.google.com/docs/authentication/provide-credentials-adc).
+
+This creates only a local credential file, not cloud resources. No cloud IAM
+changes, API enablement, workload charges, or cloud cleanup are involved. If
+the local credentials are no longer needed, revoke them with
+`gcloud auth application-default revoke`. Read-only identity verification and
+the `.gitignore` review follow as separate tasks.
+
+#### Preparation — local credential exclusion review
+
+Purpose: avoid accidentally adding local secrets to the public GitHub
+repository. Required: the existing Git installation, this repository, and a
+terminal; no Google Cloud account access or new package is needed. Inspect
+`.gitignore`, then run `git check-ignore -v application_default_credentials.json`
+and `git check-ignore -v .env`. Expect each command to print its matching
+`.gitignore` rule and filename. These are sample names only; do not copy any
+credential file into the repository. Also run `git status --short` and expect
+no new credential file. Git ignore rules do not protect files already tracked,
+so inspect status and diffs before each commit. See the official
+[Git ignore documentation](https://git-scm.com/docs/gitignore) and
+[check-ignore reference](https://git-scm.com/docs/git-check-ignore).
+This is entirely local and read-only; it creates no resources or costs and
+needs no cleanup.
+
+#### Preparation — verify local ADC usability
+
+Purpose: confirm that ADC can authenticate before writing code that calls a
+Cloud API. Required: the existing CLI, local ADC from the prior task, and
+internet. No new package, API activation, or cloud resource is needed. Run
+`gcloud auth application-default print-access-token >/dev/null && echo "ADC works"`.
+Expect `ADC works`; token output is discarded and must never be copied into
+chat or logs. This checks credential usability, not IAM authorization for a
+particular service or the account email. The account selected in the ADC
+browser flow is the intended local-code identity; keep it distinct from the
+CLI's active account. See the official [ADC token command](https://docs.cloud.google.com/sdk/gcloud/reference/auth/application-default/print-access-token).
+The command may refresh a local token but creates no cloud resource and has no
+workload cost or cloud cleanup.
+
+#### Preparation — inspect inherited IAM access
+
+Purpose: learn where the currently visible permissions come from before any
+future request to change access. Required: the existing browser, Google Cloud
+Console, and the same Google identity with project IAM viewing access used in
+Phase 1. No installation or CLI command is needed. Select `My First Project`,
+open **IAM & Admin → IAM**, find the learner's own principal, and compare the
+roles marked as granted on the project with those marked as inherited from the
+recognized organization or another ancestor. Expect a visible source/scope for
+each role; inherited roles apply through the resource hierarchy. If a source
+is unclear or access is denied, report only the label or error, without account
+identifiers. See [Google's access viewing guide](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access#view_current_access)
+and [policy inheritance explanation](https://docs.cloud.google.com/iam/docs/allow-policies#inheritance).
+This is a read-only Console inspection: no IAM edits, resources, costs, or
+cleanup.
+
+#### Preparation — read-only CLI authorization check
+
+Purpose: observe that a signed-in identity also needs permission for a
+specific action on the selected project. Required: the existing `gcloud` CLI,
+the Phase 1 active account/project configuration, and internet; no additional
+installation or API activation. Verify the intended target locally with
+`gcloud config list`, then run
+`gcloud projects describe "$(gcloud config get-value project)" --format='value(projectId)'`.
+Expect the same project ID as in Console. This `gcloud` command uses CLI
+credentials, not ADC; a successful response means this particular metadata
+read was authorized. It does not prove access to all cloud services. If denied,
+report only the error text without identifiers and do not change IAM.
+See the official [project describe reference](https://docs.cloud.google.com/sdk/gcloud/reference/projects/describe)
+and [IAM overview](https://docs.cloud.google.com/iam/docs/overview).
+The command reads existing metadata only; it creates no resources, workloads,
+charges, or cleanup.
+
 **Learn**
 
 - IAM principals, roles, permissions, and the principle of least privilege.
@@ -1109,23 +1251,35 @@ correct these Savings filters before relying on its thresholds.
 
 **Do**
 
-- [ ] Run `gcloud --version` in the terminal you will use for this lab. If it
-  is missing, complete the CLI setup in Phase 1. Then authenticate locally
-  using Google's documented ADC setup for development.
-- [ ] Use a small read-only example or a dry-run to verify which identity is in
-  use. Do not grant broad roles just to make an error disappear.
-- [ ] Review `.gitignore` and confirm local environment files and credentials
-  cannot accidentally be committed.
-- [ ] Inspect IAM bindings and learn how to tell inherited access from project
-  access.
+- [x] Set up local ADC for the existing user identity using Google's documented
+  development flow, then verify the local credential file exists without
+  displaying its contents. Learner confirmed completion on 2026-12-05;
+  `gcloud --version` was verified in Phase 1.
+- [x] Confirm ADC can obtain a token without displaying it. Learner confirmed
+  `ADC works` on 2026-12-05.
+- [x] Use a small read-only example to verify the active CLI identity and
+  selected project can read project metadata. Learner confirmed
+  `gcloud projects describe` worked on 2026-12-05; no IAM change was needed.
+- [x] Review `.gitignore` and confirm local environment files and credentials
+  are excluded from new Git additions. Learner confirmed the check on
+  2026-12-05; tracked files still require review before commits.
+- [x] Inspect IAM bindings and learn how to tell inherited access from project
+  access. Screenshot on 2026-12-05 showed `Owner (legacy)` without an inheritance
+  source and three other roles inherited from the recognized organization.
 
 **Exit check**
 
-- [ ] You can explain which identity local code uses and how to inspect it.
-- [ ] You can distinguish authentication (who are you?) from authorization (what
-  can you do?).
-- [ ] You can explain why a downloaded service-account JSON key should not be
-  committed or shared.
+- [x] You can explain how local code uses ADC and verify that it is available.
+  Learner distinguished separate CLI and ADC logins on 2026-12-05; checks
+  confirmed the ADC file exists and can obtain a token without display. The
+  local code uses the user selected in the ADC login browser flow. These
+  checks did not independently display the ADC account identity.
+- [x] You can distinguish authentication (who are you?) from authorization (what
+  can you do?). Learner explained the distinction on 2026-12-05.
+- [x] You can explain why a downloaded service-account JSON key should not be
+  committed or shared. Learner identified disclosure risk on 2026-12-05;
+  clarified that a service-account key grants that service identity's access,
+  not necessarily access to the learner's own Google account.
 
 **Useful starting points**
 
@@ -1140,6 +1294,361 @@ correct these Savings filters before relying on its thresholds.
 
 **Typical duration:** 2–3 weeks
 
+**Completion (2026-12-05):** Applicable tasks and exit checks are complete.
+The learner confirmed independent ability to write the data-quality SQL
+covered by the final exit check; a separate final draft was not required.
+No persistent bucket or table was created, so the conditional upload/cleanup
+task is not applicable. Phase 4 begins in a later session at the learner's
+request. The completed lab instructions below remain as reference, not new
+assignments.
+
+#### Preparation — BigQuery usage and cost review
+
+Purpose: understand which limits and charges apply before running a query.
+Required: browser, internet, the existing Console identity and `My First
+Project` linked to Free Trial billing. No package or CLI installation is
+needed. Read the official [BigQuery Sandbox guide](https://docs.cloud.google.com/bigquery/docs/sandbox)
+and [BigQuery pricing](https://cloud.google.com/bigquery/pricing). A project
+with linked billing can use the free usage tier, but it is not the billing-free
+Sandbox. Verify by checking the project's existing Billing link in Console;
+expect the Free Trial account already confirmed in Phase 1. No command needed.
+Note the current free usage allowance and what happens beyond it, and locate
+BigQuery Studio's query validation or bytes-processed estimate before running
+SQL. Avoid treating the trial credit or budget alerts as a spending cap.
+This preparation is read-only: no new resources, permissions, API enablement,
+cost, or cleanup. Before the later query lab, specify the public dataset,
+permissions, estimated bytes and cost drivers, and cleanup steps. If BigQuery
+prompts to enable an API, stop and review the specific operation first.
+The learner requested an assistant summary instead of independent reading on
+2026-12-05. The assistant reviewed the current Sandbox, pricing, and Free Trial
+pages and summarized their limits and cost controls; no BigQuery action has
+yet been run.
+
+#### Preparation — first public-data query
+
+Purpose: practice a bounded SQL aggregate and observe the bytes estimate
+before execution. Required: the existing Console browser and Free Trial
+identity, `My First Project` selected as the query job project, and BigQuery
+Studio. No local package or CLI component is needed. The account must have
+permission to create BigQuery query jobs in the selected project and read the
+public sample table. If the BigQuery API is disabled or access is denied,
+stop without enabling it or changing IAM; review the specific prompt first.
+The public `bigquery-public-data.samples.shakespeare` sample is in the `US`
+multi-region; set query processing location to `US`. See the official
+[public datasets guide](https://docs.cloud.google.com/bigquery/public-data).
+
+In BigQuery Studio, enter this GoogleSQL query without running it:
+
+```sql
+SELECT word, SUM(word_count) AS total_count
+FROM `bigquery-public-data.samples.shakespeare`
+GROUP BY word
+ORDER BY total_count DESC
+LIMIT 10;
+```
+
+Check that the validator reports a valid query and estimates no more than
+50,000,000 bytes. Under **Edit → Query settings → Advanced options**, set
+**Maximum bytes billed** to `50000000` and save; see Google's
+[cost-control guide](https://docs.cloud.google.com/bigquery/docs/best-practices-costs#restrict_the_number_of_bytes_billed_per_query).
+Then run once. Expect ten rows of words and summed counts, with larger counts
+first. `LIMIT` controls result rows, not scan cost. If the estimate exceeds
+the bound, stop and inspect before running.
+
+The query reads public data and creates a query job plus temporary result
+cache, without a persistent dataset, table, or storage upload. Query processing
+is the cost driver; the 50 MB per-query cap bounds billed bytes, while the
+monthly free tier and remaining trial credit vary with usage. Check job details
+for processed/billed bytes and the Billing report later; billing data can lag.
+No persistent resource cleanup is needed. Do not delete the existing project.
+Learner confirmed the query worked on 2026-12-05 and reported a validator
+estimate of 2.53 MB before execution; actual job statistics remain to inspect.
+
+#### Preparation — inspect the first query job
+
+Purpose: distinguish the estimate shown before execution from the job's actual
+processed and billed bytes. Required: the existing Console browser, selected
+`My First Project`, and the completed query job; no new tools or permissions
+beyond access to one's own job details. In BigQuery Studio, open the recent
+query's **Job information** or **Execution details** and locate bytes processed,
+bytes billed, and whether the result was a cache hit. Expect a completed job;
+billed bytes can differ from the 2.53 MB estimate because on-demand queries
+have a 10 MB minimum per table/query, while cache hits can use zero billed
+bytes. See [BigQuery pricing](https://cloud.google.com/bigquery/pricing) and
+[manage jobs](https://docs.cloud.google.com/bigquery/docs/managing-jobs).
+Do not rerun the query just to inspect it. This reads existing job metadata,
+creates no resource, incurs no new query cost, and needs no cleanup.
+Learner confirmed the processed/billed information matched expectations on
+2026-12-05; no explicit cache-hit label was visible in their Console view.
+The cache-hit label is not required for completion.
+
+#### Preparation — grouped data-quality summary
+
+Purpose: practice `GROUP BY`, `COUNT`, `COUNTIF`, and `SUM` to check row counts,
+missing words, and total word occurrences by Shakespeare corpus. Required:
+the existing browser, BigQuery Studio, Free Trial identity with query-job
+permission on `My First Project`, and read access to the same public sample.
+No new installation, API, dataset, or table is needed. Keep processing location
+`US` and **Maximum bytes billed** at `50000000`. If the setting did not persist,
+set it again under **Edit → Query settings → Advanced options**. See the
+[aggregate functions reference](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions)
+and [cost control guide](https://docs.cloud.google.com/bigquery/docs/best-practices-costs).
+
+Enter this query and check the validator estimate before running:
+
+```sql
+SELECT
+  corpus,
+  COUNT(*) AS row_count,
+  COUNTIF(word IS NULL) AS missing_words,
+  SUM(word_count) AS total_word_occurrences
+FROM `bigquery-public-data.samples.shakespeare`
+GROUP BY corpus
+ORDER BY total_word_occurrences DESC
+LIMIT 10;
+```
+
+Expect a valid query estimated below 50 MB, then up to ten corpus rows with
+counts ordered by total word occurrences. Do not assume `missing_words` is
+zero before inspecting it. `LIMIT` controls the result size, not scan cost.
+If the estimate exceeds the cap or permission/API errors appear, stop before
+making any cloud configuration change. Running once creates only a query job
+and temporary cached result; query processing is the cost driver, bounded by
+the per-query limit. No persistent data or cleanup is expected.
+Learner confirmed the query worked on 2026-12-05; validator estimate was
+4.88 MB, below the configured 50 MB cap.
+
+#### Preparation — filtered word count
+
+Purpose: learn how `WHERE` changes which rows are aggregated, while observing
+that fewer result rows do not necessarily imply fewer scanned bytes. Required:
+the same BigQuery Studio session, `My First Project` as query job project,
+`US` processing location, the public Shakespeare table, and permission to run
+query jobs. No new installation, API, dataset, or table is needed. Retain the
+50,000,000 maximum-bytes-billed setting, restoring it if necessary. See the
+[GoogleSQL query syntax](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax)
+and [cost control guide](https://docs.cloud.google.com/bigquery/docs/best-practices-costs).
+
+Write a query that selects `corpus` and `SUM(word_count) AS love_count` from
+`bigquery-public-data.samples.shakespeare`, filters rows with
+`WHERE LOWER(word) = 'love'`, groups by `corpus`, sorts by `love_count`
+descending, and limits the display to ten rows. Before running, check a valid
+validator estimate below 50 MB. Expect up to ten corpora with counts for the
+word `love`; compare the estimate with the earlier 4.88 MB. Filtering on an
+unpartitioned column may leave scan size similar even though fewer rows reach
+the aggregate. If errors or a larger estimate appear, stop and inspect before
+any cloud configuration change. One run creates a query job and temporary
+result only; query bytes are the cost driver, capped per query. No persistent
+resource or cleanup is expected. Learner confirmed success on 2026-12-05.
+
+#### Preparation — data-layout naming exercise
+
+Purpose: distinguish file-like Cloud Storage objects from structured BigQuery
+tables before creating either. Required: this plan, a text editor or chat, and
+the existing synthetic response-time CSV concept from Phase 0. No cloud account
+access, installation, CLI command, permission, or API activation is needed.
+Using placeholders rather than real resources, write three lines: a raw CSV
+object such as `gs://<bucket>/raw/response_times.csv`; a cleaned table in
+`<project_id>.learning_clean.response_times`; and an aggregate table in
+`<project_id>.learning_analysis.latency_summary`. Explain in one phrase what
+each holds. Expect one Cloud Storage URI with a bucket and object name, plus
+two BigQuery names with project, dataset, and table parts. The names are a
+proposal, not deployed resources. See [Cloud Storage objects](https://docs.cloud.google.com/storage/docs/objects)
+and [BigQuery datasets](https://docs.cloud.google.com/bigquery/docs/datasets-intro).
+If later implemented, bucket and table storage are cost drivers and need
+separate pricing/permission/cleanup review first. This naming exercise creates
+nothing and needs no cleanup.
+
+At the learner's request, the assistant prepared this proposed layout on
+2026-12-05 for the existing synthetic `response_times.csv` with `duration_ms`:
+
+| Stage | Proposed name | Contents |
+| --- | --- | --- |
+| Raw | `gs://<bucket>/raw/response_times.csv` | Original CSV bytes, unchanged. |
+| Clean | `<project_id>.learning_clean.response_times` | Validated rows with a nonnegative numeric `duration_ms`. |
+| Analysis | `<project_id>.learning_analysis.latency_summary` | Aggregate including `total_count` and `slow_count` for `duration_ms >= 100`. |
+
+`<bucket>` and `<project_id>` are placeholders, not actual resources.
+This proposal is documentation only; it does not establish that the learner
+performed the naming exercise independently.
+
+#### Preparation — synthetic LEFT JOIN
+
+Purpose: see why `LEFT JOIN` retains measurements without matching labels and
+how missing matches appear as `NULL`. Required: the existing browser, BigQuery
+Studio, selected `My First Project`, and permission to run query jobs. No new
+account, package, API, dataset, table, or sample upload is needed. The query
+uses only inline synthetic rows. Keep **Maximum bytes billed** at `50000000`;
+check the validator before running. If the setting was reset, restore it in
+Query settings. No processing location is required by this inline query; leave
+the existing location unchanged. See [GoogleSQL JOIN syntax](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#left_outer_join).
+
+```sql
+WITH measurements AS (
+  SELECT 1 AS id, 80 AS duration_ms UNION ALL
+  SELECT 2, 100 UNION ALL
+  SELECT 3, 120
+),
+labels AS (
+  SELECT 1 AS id, 'fast' AS label UNION ALL
+  SELECT 3, 'slow'
+)
+SELECT m.id, m.duration_ms, l.label
+FROM measurements AS m
+LEFT JOIN labels AS l USING (id)
+ORDER BY m.id;
+```
+
+Before running, predict the label for id 2. Expect three result rows; id 2
+has `NULL` label because it has no match in `labels`. The validator should
+show a valid query with no external table bytes read. One execution may create
+a temporary query job/result but no persistent table. Query bytes are bounded
+by the per-query setting; no persistent storage cost or cleanup is expected.
+If the validator shows an unexpected nonzero scan, API/permission error, or
+cost warning, inspect before running or changing project settings.
+Learner confirmed the query worked on 2026-12-05.
+
+#### Preparation — synthetic window function
+
+Purpose: learn that a window function calculates a value for each row without
+collapsing rows as `GROUP BY` does. Required: the existing BigQuery Studio
+browser, `My First Project` as query project, and permission to run query jobs.
+No package, API, dataset, table, or upload is needed. Retain the 50,000,000
+maximum-bytes-billed setting, check the validator first, and leave the current
+processing location unchanged. See [GoogleSQL `LAG`](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/navigation_functions#lag)
+and [window function overview](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls).
+
+```sql
+WITH measurements AS (
+  SELECT 1 AS id, 80 AS duration_ms UNION ALL
+  SELECT 2, 100 UNION ALL
+  SELECT 3, 120
+),
+with_previous AS (
+  SELECT
+    id,
+    duration_ms,
+    LAG(duration_ms) OVER (ORDER BY id) AS previous_ms
+  FROM measurements
+)
+SELECT
+  id,
+  duration_ms,
+  previous_ms,
+  duration_ms - previous_ms AS change_ms
+FROM with_previous
+ORDER BY id;
+```
+
+Predict the first row's `previous_ms` before running. Expect three rows;
+the first `previous_ms` and `change_ms` are `NULL`, followed by changes of
+20 ms and 20 ms. The query reads only inline values, so the validator should
+show no external table bytes. One execution may create a temporary job/result
+but no persistent resource; the per-query cap remains, and no cleanup is
+needed. Stop on an unexpected cost, API, or permission prompt.
+Learner confirmed the `LAG` exercise on 2026-12-05.
+
+#### Preparation — synthetic data-quality query
+
+Purpose: combine row counts, null checks, duplicate detection, and a response
+time aggregate in one result. Required: the existing BigQuery Studio browser,
+`My First Project` as query project, and permission to run query jobs. No new
+account, package, API, dataset, table, or upload is needed. Retain the
+50,000,000 maximum-bytes-billed setting and check the validator before running.
+The inline data has five rows, one missing duration, and a repeated ID.
+See [GoogleSQL aggregate functions](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions).
+
+```sql
+WITH measurements AS (
+  SELECT 1 AS id, 80 AS duration_ms UNION ALL
+  SELECT 2, 100 UNION ALL
+  SELECT 2, 100 UNION ALL
+  SELECT 3, NULL UNION ALL
+  SELECT 4, 120
+),
+summary AS (
+  SELECT
+    COUNT(*) AS row_count,
+    COUNTIF(duration_ms IS NULL) AS missing_durations,
+    COUNT(DISTINCT id) AS unique_ids,
+    COUNTIF(duration_ms >= 100) AS slow_count
+  FROM measurements
+)
+SELECT
+  row_count,
+  missing_durations,
+  row_count - unique_ids AS duplicate_id_rows,
+  slow_count
+FROM summary;
+```
+
+Predict the four result values before running. Expect `5`, `1`, `1`, `3`.
+The duplicate count treats each repeated ID beyond the first as one extra row.
+The query reads only inline values, so the validator should show no external
+table bytes. One execution may create a temporary job/result, without
+persistent storage; the per-query cap remains, and no cleanup is needed.
+Stop on an unexpected cost, API, or permission prompt.
+Learner confirmed the data-quality query completed on 2026-12-05.
+
+#### Preparation — preview a public table
+
+Purpose: inspect a few raw rows and the schema before writing more SQL,
+without starting a query job. Required: the existing browser, Google identity,
+and BigQuery Studio with read access to the public Shakespeare sample. No new
+installation, API, dataset, table, or upload is needed. In the Explorer pane,
+open `bigquery-public-data` → `samples` → `shakespeare`, then inspect **Schema**
+and **Preview**. Expect columns such as `word`, `word_count`, and `corpus`, plus
+a sample of rows. Preview does not use a query job or the on-demand query
+allowance; see [Google's cost guidance](https://docs.cloud.google.com/bigquery/docs/best-practices-costs#avoid_running_queries_to_explore_table_data).
+If the public project is hidden, use the public dataset search in BigQuery
+Studio; do not enable APIs or change IAM. This read-only task creates no
+resources or costs and needs no cleanup.
+Learner confirmed the Schema and Preview inspection on 2026-12-05.
+
+#### Preparation — independent data-quality variant
+
+Purpose: verify the learner can adapt the earlier SQL checks to a changed
+question. Required: the existing BigQuery Studio browser, selected `My First
+Project`, and permission to run query jobs. No new account, package, API,
+dataset, table, or upload is needed. Use the same five inline measurements as
+the previous data-quality example, but write a query returning `row_count`,
+`missing_durations`, `duplicate_id_rows`, and `average_duration_ms`. The average
+uses `AVG(duration_ms)`, which skips `NULL`; remove the slow-count column.
+Expect `5`, `1`, `1`, and `100` milliseconds. Keep the 50,000,000 maximum bytes
+billed cap; check the validator before running. See [GoogleSQL aggregate
+functions](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions).
+The query reads only inline values, so no external table bytes are expected.
+One execution may create a temporary job/result, without persistent storage;
+no cleanup is needed. Stop on an unexpected cost, API, or permission prompt.
+At the learner's request on 2026-12-05, the assistant supplied the complete
+variant instead of assigning independent composition. The resulting execution
+verified the calculation; the learner later confirmed independent SQL ability
+to close the Phase 3 exit check. The separate final draft was not assigned.
+
+#### Preparation — Phase 3 storage and cost exit review
+
+Purpose: decide where raw files and structured analysis results belong and
+what to inspect before and after a cloud lab. Required: this plan and the
+previous query results; no Console, CLI, account, installation, or resource
+change is needed. Use the proposed response-time layout to explain why the
+original CSV belongs in a Cloud Storage object while validated rows and an
+aggregate fit BigQuery tables. Then state where to inspect a query's estimated
+bytes, its per-query maximum-bytes-billed limit, and whether any persistent
+resource needs cleanup. Expected conclusion: validator before execution, job
+details after execution, and no persistent data cleanup for the synthetic or
+public read-only queries run so far. See [Cloud Storage overview](https://docs.cloud.google.com/storage/docs/introduction),
+[BigQuery datasets](https://docs.cloud.google.com/bigquery/docs/datasets-intro),
+and [query cost guidance](https://docs.cloud.google.com/bigquery/docs/best-practices-costs).
+This is a conceptual review only; it creates no resource or cost.
+On 2026-12-05 the learner correctly identified the validator before a query
+and Job information/Execution details afterward. Their storage answer needs
+one nuance: BigQuery can also store raw structured rows; Cloud Storage is
+useful here to preserve the unchanged original CSV as an object. They did not
+answer the cleanup portion at first. The assistant explained the storage
+distinction and the learner confirmed understanding. The learner later
+identified the hypothetical CSV object and persistent BigQuery table as
+cleanup targets.
+
 **Learn**
 
 - Object storage versus a filesystem or relational database.
@@ -1150,24 +1659,58 @@ correct these Savings filters before relying on its thresholds.
 
 **Do**
 
-- [ ] Start with BigQuery Sandbox or the current no-cost options, after checking
-  their limits and restrictions.
-- [ ] Query a public or synthetic dataset with small, bounded queries. Preview
-  data and estimate bytes processed before running larger queries.
-- [ ] Practice SQL: filtering, grouping, joins, null handling, window functions,
-  and basic data-quality checks.
-- [ ] Learn how Cloud Storage paths and BigQuery tables are named; document a
-  simple raw/clean/analysis data layout.
-- [ ] Only upload non-sensitive sample data. If a lab creates billable storage or
-  tables, inspect the cleanup steps before starting.
+- [x] Review current Sandbox versus billing-linked free usage terms and query
+  cost controls. Completed through the assistant's sourced summary at the
+  learner's request on 2026-12-05, before the first query.
+- [x] Start with the billing-linked BigQuery free usage option after checking
+  Sandbox and free-tier limits. First public-sample query confirmed by the
+  learner on 2026-12-05; no separate Sandbox project was created.
+- [x] Run one bounded public-sample aggregate in BigQuery Studio, checking the
+  validator estimate and a 50 MB maximum-bytes-billed limit first. Learner
+  confirmed success and a 2.53 MB estimate on 2026-12-05.
+- [x] Inspect the completed query job's processed/billed bytes against the
+  estimate. Learner confirmed agreement on 2026-12-05; their Console view did
+  not show an explicit cache-hit label.
+- [x] Run a grouped data-quality summary on the public Shakespeare table.
+  Learner confirmed success and a 4.88 MB validator estimate on 2026-12-05.
+- [x] Filter the public Shakespeare table to one word and aggregate by corpus.
+  Learner confirmed success on 2026-12-05.
+- [x] Run a synthetic `LEFT JOIN` and observe a missing label. Learner confirmed
+  completion on 2026-12-05.
+- [x] Use `LAG` to compare each response time with the preceding row. Learner
+  confirmed completion on 2026-12-05.
+- [x] Run a synthetic data-quality query for row count, missing duration,
+  duplicate ID rows, and slow responses. Learner confirmed completion on
+  2026-12-05.
+- [x] Run the assistant-prepared data-quality variant with an average duration.
+  Learner confirmed execution on 2026-12-05 and later confirmed independent
+  SQL ability for the exit check.
+- [x] Query a public or synthetic dataset with small, bounded queries. Preview
+  data and estimate bytes processed before running larger queries. Learner
+  confirmed Schema and Preview inspection on 2026-12-05, following bounded
+  queries with validator estimates.
+- [x] Practice SQL: filtering, grouping, joins, null handling, window functions,
+  and basic data-quality checks. Completed through the bounded public and
+  synthetic queries above; this records introductory practice, not mastery.
+- [x] Document a proposed raw/clean/analysis layout with Cloud Storage object
+  and BigQuery table names. Assistant prepared the proposal at the learner's
+  request on 2026-12-05; independent naming practice is not inferred.
+- Not applicable: no sample data was uploaded and no persistent bucket or table
+  was created in Phase 3; the learner identified those resources as cleanup
+  targets if a later lab creates them.
 
 **Exit check**
 
-- [ ] You can explain which data belongs in object storage and which belongs in a
-  warehouse table.
-- [ ] You can write a query that checks row counts, nulls, duplicates, and a
-  simple aggregate.
-- [ ] You know how to inspect query size/cost and clean up lab data.
+- [x] You can explain which data belongs in object storage and which belongs in a
+  warehouse table. Learner confirmed understanding after the 2026-12-05
+  explanation of CSV loading versus external tables; this is conceptual only.
+- [x] You can write a query that checks row counts, nulls, duplicates, and a
+  simple aggregate. Learner explicitly confirmed independent ability on
+  2026-12-05; no further written demonstration was requested.
+- [x] You know how to inspect query size/cost and clean up lab data. Learner
+  identified validator and job details for size checks, and named the CSV
+  object and persistent table as hypothetical cleanup targets on 2026-12-05.
+  No such resource was created in the actual labs.
 
 **Useful starting points**
 
