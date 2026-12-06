@@ -39,8 +39,8 @@ def _(Path, csv):
 
 
 @app.cell
-def _(response_times_ms):
-    average_ms = sum(response_times_ms) / len(response_times_ms)
+def _(calculate_average, response_times_ms):
+    average_ms = calculate_average(response_times_ms)
     print(f"Response times: {response_times_ms}")
     print(f"Total measurements: {len(response_times_ms)}")
     print(f"Average response time: {average_ms:.2f} ms")
@@ -105,7 +105,34 @@ def _(mo):
 
 
 @app.cell
+def _(mo, response_times_ms):
+    mo.ui.table({"duration_ms": response_times_ms})
+    return
+
+
+@app.cell
+def _(response_times_ms):
+    import matplotlib.pyplot as plt
+
+    fig, ax = plt.subplots()
+    ax.bar(range(1, len(response_times_ms) + 1), response_times_ms)
+    ax.set_xlabel("Measurement number")
+    ax.set_ylabel("Response time (ms)")
+    ax.set_xticks(range(1, len(response_times_ms) + 1))
+    fig
+    return
+
+
+@app.cell
 def _():
+    from latency_stats import calculate_average
+
+    return (calculate_average,)
+
+
+@app.cell
+def _(calculate_average):
+    calculate_average([10, 20])
     return
 
 
