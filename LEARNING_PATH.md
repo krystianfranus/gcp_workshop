@@ -2,11 +2,14 @@
 
 ## Progress overview
 
-**Current phase:** Phase 3 complete — Cloud Storage and BigQuery foundations.
-Phases 0–3 and their applicable exit checks are complete (2026-12-05).
-**Next learning task:** Begin Phase 4 — data preparation and repeatable
-analysis — in a later session. The learner chose not to start it on 2026-12-05.
-Prepare any new tools and verification steps before assigning its first lab.
+**Current phase:** Phase 4 started — data preparation and repeatable analysis
+(2026-12-06). Phases 0–3 and their applicable exit checks are complete.
+**Next learning task:** Open the prepared PR from `phase-4-data-preparation`
+into `main` and verify the `Python tests` Actions run. Commit, push, and PR
+creation were explicitly authorized on 2026-12-06; merge was not authorized.
+The workflow is prepared locally; its first GitHub run is still pending.
+The first four Phase 4 exercises and all three local tests were confirmed
+complete on 2026-12-06; CI verification and phase exit checks remain open.
 
 **Environment:** The learner uses the existing `My First Project`, created at
 Free Trial signup and linked to the trial billing account. Do not create a
@@ -1726,6 +1729,174 @@ cleanup targets.
 
 **Typical duration:** 2–3 weeks
 
+#### Preparation — local table and chart lab (2026-12-06)
+
+Required: existing Linux/WSL environment, uv, Python 3.13, marimo, Matplotlib,
+`response_times.csv`, and `analyze_latency_marimo.py`. Run from the repository
+root. VS Code is the existing editor; its marimo integration is optional.
+No cloud account, resources, permissions, or cleanup are needed.
+
+Official installation instructions: [uv](https://docs.astral.sh/uv/getting-started/installation/),
+[marimo](https://docs.marimo.io/getting_started/installation/),
+[Matplotlib](https://matplotlib.org/stable/users/installing/index.html).
+On a fresh checkout, `uv sync --locked` installs the declared dependencies.
+No new dependency is required here: existing uncommitted changes already add
+Matplotlib and NumPy. Preserve these changes; pandas is not needed.
+Verify: `uv run python -c "import sys, marimo, matplotlib; print(sys.version.split()[0]); print(marimo.__version__); print(matplotlib.__version__)"`.
+Expect Python 3.13.x and package versions without import errors. The assistant
+checked the existing `.venv` directly: Python 3.13.7, marimo 0.26.1,
+Matplotlib 3.11.2. No installation was run.
+
+Exercise for the first Do item: open the existing notebook from the project
+root using `uv run marimo edit analyze_latency_marimo.py`. Add a marimo table
+of `response_times_ms` and a Matplotlib bar chart with measurement number on
+the x axis and duration in ms on the y axis. Expect four rows/bars: 80, 100,
+120, 160 ms; the existing mean is 115 ms. This connects individual observations
+to summary statistics. Save and rerun; inspect the table/chart visually and
+run `uv run python analyze_latency_marimo.py` without errors. No new test
+framework is needed. Learner confirmed the exercise works on 2026-12-06.
+
+
+#### Preparation — function and traceback lab (2026-12-06)
+
+Use the same local environment and notebook as the first Phase 4 lab; no new
+packages, accounts, or tools. The installation references and environment
+checks above still apply. Python functions need only the existing interpreter;
+see the [official tutorial](https://docs.python.org/3/tutorial/controlflow.html#defining-functions).
+
+Define `calculate_average(durations_ms)` in a new notebook cell and replace
+the existing inline mean calculation with a call. Initially use
+`return sum(durations_ms) / len(durations_ms)`. Expect 115.0 for the existing
+sample and 15.0 for `[10, 20]`. Call it with `[]` in a temporary cell, inspect
+the `ZeroDivisionError` traceback, then add an explicit empty-list check that
+raises `ValueError("At least one measurement is required.")`. Retry the empty
+input to observe the clearer error, then remove the intentional failing cell.
+Rerun the notebook and `uv run python analyze_latency_marimo.py`; expect the
+original results and no unhandled errors. Learner confirmed completion of the
+assigned exercise on 2026-12-06; the saved function includes the empty-input guard.
+
+
+#### Preparation — local module lab (2026-12-06)
+
+Required: the same local Python 3.13/uv/marimo environment, editor, and project
+root as the previous labs. No new installation, dependencies, accounts, or
+cloud resources. Existing installation links and version checks above apply.
+See the [Python modules tutorial](https://docs.python.org/3/tutorial/modules.html).
+
+Create `latency_stats.py` beside the notebook and move `calculate_average`
+there as an ordinary Python function, preserving its empty-input guard.
+Do not copy marimo's `@app.function` decorator or generated cell wrappers.
+Replace the notebook's function definition with
+`from latency_stats import calculate_average` in a notebook cell. Keep existing
+calls. Verify from the repository root with
+`uv run python -c "from latency_stats import calculate_average; print(calculate_average([10, 20]))"`;
+expect 15.0. Save, stop the marimo editor process, and reopen it using
+`uv run marimo edit analyze_latency_marimo.py`, then execute all cells in the
+fresh session. Expect the existing table/chart and 115 ms mean without errors.
+Finally run `uv run python analyze_latency_marimo.py`; expect success and the
+same summary statistics. The fresh session checks independence from old
+in-memory definitions. Learner confirmed completion on 2026-12-06.
+
+
+#### Preparation — CSV preparation script (2026-12-06)
+
+Required: existing Python 3.13 and uv, editor, and `latency_stats.py`; use the
+same local environment and repository root as previous labs. No new packages,
+accounts, cloud resources, or installation. Existing setup references apply;
+verify `uv run python --version` (3.13.x) and
+`uv run python -c "import csv; from pathlib import Path; from latency_stats import calculate_average; print(calculate_average([10, 20]))"`
+(expected 15.0). References: [csv](https://docs.python.org/3/library/csv.html)
+and [exception handling](https://docs.python.org/3/tutorial/errors.html#handling-exceptions).
+
+Create `response_times_raw.csv` with header `duration_ms` and seven data rows:
+`80`, ` 100 `, `NA`, `-5`, `abc`, `120`, `160`. NA is this synthetic sample's
+missing-value marker. Preserve the existing clean CSV and notebook.
+Create `prepare_latency.py` using standard-library csv and pathlib and the
+existing mean function. Require exactly one column named duration_ms; a wrong
+header or a row with the wrong number of fields must stop the run with a
+clear ValueError before writing output. Strip surrounding whitespace, parse
+integers, and reject missing, non-integer, or negative values, counting each
+rejected row once. Keep repeated values: equal durations need not be duplicate
+measurements. If no valid values remain, fail before writing output.
+Only after validation, write `response_times_clean.csv` with header duration_ms
+and normalized integers; overwrite this generated output on reruns, never the
+input. Report input/accepted/rejected counts and the mean of accepted values.
+
+Run `uv run python prepare_latency.py`: expect 7 input rows, 4 accepted,
+3 rejected, mean 115.00 ms, and output values 80, 100, 120, 160 in input order.
+Rerun to check output is replaced rather than appended. Automated edge-case
+tests follow in the next plan item. On 2026-12-06, the assistant created
+`prepare_latency.py` at the learner's request and verified sample output/counts,
+rerun behavior, invalid headers/field counts, no valid values, missing values,
+zeros/duplicates, and input-path protection using temporary files. The learner
+confirmed the script works on 2026-12-06.
+
+
+#### Preparation — local automated tests (2026-12-06)
+
+Required: existing Python 3.13/uv environment, editor, `prepare_latency.py`,
+and `latency_stats.py`; run from the project root. No new packages, accounts,
+or cloud resources. unittest and tempfile are part of Python's standard
+library, so existing Python installation instructions apply. Verify with
+`uv run python -c "import unittest, tempfile; print('Test tools available')"`;
+expect `Test tools available`.
+References: [unittest](https://docs.python.org/3/library/unittest.html) and
+[TemporaryDirectory](https://docs.python.org/3/library/tempfile.html#tempfile.TemporaryDirectory).
+
+Create `test_prepare_latency.py` with three independent unittest cases using
+temporary input/output paths: surrounding whitespace is normalized to integer
+CSV values; a missing `NA` value is rejected while a valid value survives; an
+incorrect header raises ValueError without creating output. Compare parsed
+CSV rows, not platform-dependent newline bytes. Run
+`uv run python -m unittest -v test_prepare_latency`; expect three tests and OK.
+Metrics printed by the function may appear alongside test results. Temporarily
+change an expected value to a wrong value, rerun to observe FAIL, then restore
+it and rerun to OK. This demonstrates that the checks detect a disagreement.
+Learner confirmed the first whitespace test and assigned FAIL/restore exercise
+on 2026-12-06. The learner also confirmed the missing-value and invalid-header
+tests and successful execution of all three tests on 2026-12-06.
+Local tests and later CI setup are separate items.
+
+
+#### Preparation — GitHub Actions tests (2026-12-06)
+
+Required: existing Git/GitHub account and repository, browser, local uv/Python
+setup, and the exercise code/tests plus pyproject.toml and uv.lock in the PR.
+No new local tools or extensions; GitHub CLI is not installed and is optional.
+The public Actions page is accessible and shows its introductory screen;
+repository Actions permissions cannot be confirmed without authenticated access.
+Before publishing, inspect Settings → Actions → General to confirm Actions and
+the checkout/setup-uv actions are allowed. Do not change settings silently.
+Official [Actions settings guide](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository).
+
+Prepared `.github/workflows/tests.yml` triggers on pull_request. A standard
+GitHub-hosted Ubuntu runner checks out code, installs uv 0.13.10 and Python
+3.13, runs `uv sync --locked`, then
+`uv run --locked python -m unittest -v test_prepare_latency`.
+The locked flag prevents silently changing the dependency lockfile.
+Official [uv setup instructions](https://docs.astral.sh/uv/guides/integration/github/).
+Action revisions are pinned to verified commit hashes. Token permissions are
+contents: read; no custom secrets or Google Cloud access are needed. The job
+has a 10-minute timeout, disables uv caching, and uploads no artifacts.
+Standard hosted runners are free for public repositories under the
+[current GitHub billing guidance](https://docs.github.com/en/actions/concepts/billing-and-usage)
+checked on 2026-12-06; recheck costs if visibility or runner choice changes.
+The runner is temporary and GitHub-managed; there are no GCP resources to clean up.
+
+Local verification: the locked test command passed all three tests. This is
+not evidence of a successful GitHub run or fresh-runner dependency installation.
+After explicit publication authorization, include the required source modules,
+tests, dependency files, and workflow in a reviewed PR. Expect a `Python tests`
+workflow with a successful tests job and `Ran 3 tests` / `OK` in its logs.
+The CI completion checkbox remains open until that run is verified.
+Publication preparation (2026-12-06): learner authorized commit, push, and PR.
+The branch is `phase-4-data-preparation`; include the notebook, source modules,
+raw synthetic CSV, tests, project dependencies/lockfile, workflow, and this plan.
+Keep generated `response_times_clean.csv` local. No authenticated GitHub API
+connection is available to the assistant; PR creation requires the browser
+form or a connected GitHub integration. SSH Git publication is separate from
+API authentication. Do not mark the PR or CI run complete without verification.
+
 **Learn**
 
 - Data profiling, schema validation, missing values, duplicates, leakage, and
@@ -1739,17 +1910,25 @@ cleanup targets.
 
 **Do**
 
-- [ ] Explore sample data in a notebook with tables and plots. Before the lab,
-  document installation and verification for the selected data/plotting libraries.
-- [ ] Refactor one existing analysis step into a function with explicit inputs
+- [x] Explore sample data in a notebook with tables and plots. Preparation
+  documented above; learner confirmed completion on 2026-12-06.
+- [x] Refactor one existing analysis step into a function with explicit inputs
   and outputs; read an intentional failure's traceback and verify its correction.
-- [ ] Extract reusable preparation functions into a `.py` module, import them
+  Learner confirmed the assigned exercise works on 2026-12-06.
+- [x] Extract reusable preparation functions into a `.py` module, import them
   from the notebook, and verify a clean-kernel Run All and script execution.
-- [ ] Build a small local data-preparation script that reads a sample, validates
+  Learner confirmed the module exercise works on 2026-12-06.
+- [x] Build a small local data-preparation script that reads a sample, validates
   its schema, produces a cleaned output, and records useful summary metrics.
-- [ ] Add tests for expected schema, missing values, and a known transformation.
-  Run them locally. Once you have a GitHub repository with Actions enabled,
-  configure it to run the same command when a pull request is opened.
+  Assistant implemented it at the learner's request; learner confirmed execution
+  on 2026-12-06. Independent implementation is not inferred.
+- [x] Add and run the whitespace-normalization test; observe an intentional
+  assertion failure and restore the expected value. Confirmed 2026-12-06.
+- [x] Add tests for missing values and an invalid schema; run all three tests
+  locally. Learner confirmed completion on 2026-12-06.
+- [ ] Configure GitHub Actions to run the same tests on pull requests after
+  checking repository Actions availability and documenting CI preparation.
+  Publishing changes still requires an explicit request.
 - [ ] Compare a transformation in SQL and Python; explain which is clearer and
   where it should run.
 - [ ] Learn the purpose of Dataflow and Pub/Sub conceptually. Treat them as
