@@ -49,7 +49,7 @@ Keep this convention in assistant-generated code as well as learner exercises.
 
 In Copilot Chat, use **Ask** for a hint while solving the first local
 exercise. When you can predict the output, try **Agent** for one edit.
-For example, ask it to “Change only the comparison in `latency.py` so that
+For example, ask it to “Change only the comparison in `labs/data-preparation/latency.py` so that
 a response of exactly 100 ms counts as slow.” Inspect the changed line and run
 the script yourself. The count should rise from 2 to 3.
 [VS Code guide to agent modes](https://code.visualstudio.com/learn/foundations/introduction-to-agent-first-development)
