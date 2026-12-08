@@ -2,13 +2,14 @@
 
 ## Progress overview
 
-**Current phase:** Phase 5 — machine learning fundamentals and a local baseline.
-Phases 0–4 and their applicable exit checks are complete. The optional Pub/Sub
-and Dataflow extension was completed conceptually on 2026-12-08.
-**Next learning task:** Use the learner-selected California housing dataset for
-the first local Phase 5 regression exercise. Define the prediction goal, unit,
-features, and a simple baseline before training a model. This is not a capstone
-choice.
+**Current phase:** Phase 5 complete — machine learning fundamentals and a
+local baseline (2026-12-08). Phases 0–5 and their applicable exit checks are
+complete. The Pub/Sub/Dataflow extension was completed conceptually.
+**Next learning task:** The learner selected a batch program for Phase 6.
+Pause implementation until after the requested curriculum review, then
+document the batch lab's tools and verification before assigning it. Container
+and cloud deployment preparation come later. The dataset choice is not a
+capstone choice.
 PR #3 was opened manually; Actions run 47703838245 succeeded for c9fec6c.
 PR #3 was merged manually by the learner on 2026-12-06; verified through
 the GitHub API (merge commit 9dcce20). Local main has not yet been synced.
@@ -76,7 +77,7 @@ are a syllabus, not a separate checklist.
 - [x] [Phase 2 — Identity, authentication, and secure local development](#phase-2)
 - [x] [Phase 3 — Cloud Storage and BigQuery foundations](#phase-3)
 - [x] [Phase 4 — Data preparation and repeatable analysis](#phase-4)
-- [ ] [Phase 5 — Machine learning fundamentals and a local baseline](#phase-5)
+- [x] [Phase 5 — Machine learning fundamentals and a local baseline](#phase-5)
 - [ ] [Phase 6 — Containers and a first deployment](#phase-6)
 - [ ] [Phase 7 — Managed ML and MLOps concepts](#phase-7)
 - [ ] [Phase 8 — Infrastructure as code and repeatable environments](#phase-8)
@@ -2101,6 +2102,36 @@ identify the available inputs, and calculate a constant training-set median
 baseline on a held-out test split. Choose and explain MAE before fitting a
 more complex model. Keep the split and random seed fixed for repeatability.
 
+Next task preparation: use the same local Python 3.13/uv environment and
+installed scikit-learn as above; no new account, package, cloud resource, or
+cost. Verify `uv run --package ml-baseline python -c "from sklearn.linear_model
+import LinearRegression; print(LinearRegression.__name__)"` from the repository
+root; expect `LinearRegression`. Extend the existing script with a linear
+regression fit on training features/targets and predictions on the same test
+features. Compare its test MAE with the saved median baseline MAE. Official
+[LinearRegression reference](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html).
+The assistant implemented and ran this comparison on 2026-12-08. With the
+same split, baseline test MAE was 0.874 and linear regression test MAE was
+0.533, both in $100,000 units. The learner confirmed this step. Error-slice
+analysis and the short evaluation report remain to be done.
+
+Error-slice preparation: continue in the existing local lab with its installed
+scikit-learn and NumPy; no new package, account, cloud resource, or cost.
+Run `uv run --package ml-baseline python labs/ml-baseline/baseline.py` from
+the repository root; expect 20,640 rows, baseline MAE about 0.874, and linear
+regression MAE about 0.533. Compare test errors for areas below and at/above
+the training-set median of `MedInc` (median income). Calculate that threshold
+from training features only; report the count and MAE of each test slice.
+These are diagnostic groups, not separate training datasets. Explain that
+the dataset describes census block groups and is not a current market-price
+estimator for individual homes.
+The assistant implemented and ran this analysis on 2026-12-08: training
+median MedInc 3.546; below-median test group 2,116 rows, MAE 0.464;
+at-or-above-median test group 2,012 rows, MAE 0.606. The learner correctly
+interpreted the larger mean error for the higher-income group on 2026-12-08.
+The learner confirmed the report task on 2026-12-08. A report was saved in
+`labs/ml-baseline/REPORT.md` and checked against the script output.
+
 **Learn**
 
 - Problem framing: prediction target, unit of prediction, intended user, and
@@ -2117,23 +2148,38 @@ more complex model. Keep the split and random seed fixed for repeatability.
 - [x] Choose a small public or synthetic dataset from a few candidate exercises;
   this is a learning choice, not the final capstone commitment. Learner chose
   housing prices on 2026-12-08; California housing supplies the first lab.
-- [ ] Define a simple baseline before trying a more complex model.
-- [ ] In the new ML lab folder, run `uv init --bare --python 3.13` to start a
+- [x] Define a simple baseline before trying a more complex model. At the
+  learner's request, the assistant implemented a training-median predictor;
+  local test MAE was 0.874 in $100,000 units on 2026-12-08. The learner
+  confirmed completion. This does not imply independent implementation.
+- [x] In the new ML lab folder, run `uv init --bare --python 3.13` to start a
   project, then `uv add scikit-learn`. This records the dependency in
   `pyproject.toml` and the resolved package versions in `uv.lock`. Keep
   both with the lab so you can restore its environment with `uv sync --locked`.
   Before training, check that
   `uv run python -c "import sklearn; print(sklearn.__version__)"` prints a version.
   [Working on projects with uv](https://docs.astral.sh/uv/guides/projects/)
-- [ ] Record the train/test method, metrics, and limitations in a short report.
-- [ ] Check for leakage and compare at least one error slice (for example, a
-  subgroup or range of input values), where appropriate.
+  The lab project and dependency declaration are present; locked sync and the
+  scikit-learn script succeeded on 2026-12-08.
+- [x] Record the train/test method, metrics, and limitations in a short report.
+  Saved as `labs/ml-baseline/REPORT.md` on 2026-12-08 after learner confirmation.
+- [x] Check for leakage and compare at least one error slice (for example, a
+  subgroup or range of input values), where appropriate. The split and MedInc
+  threshold use training data; assistant ran the two-slice comparison on
+  2026-12-08. Learner interpreted the difference between groups.
 
 **Exit check**
 
-- [ ] You can explain why your chosen metric matches the exercise goal.
-- [ ] You can compare the model with a simple baseline and discuss failure cases.
-- [ ] Another person can rerun the analysis using your instructions.
+- [x] You can explain why your chosen metric matches the exercise goal.
+  Learner explained MAE as average absolute error and correctly converted
+  0.533 target units to about $53,300 on 2026-12-08.
+- [x] You can compare the model with a simple baseline and discuss failure cases.
+  Learner explained on 2026-12-08 that lower overall MAE does not establish
+  equal quality across MedInc groups or suitability for individual homes.
+- [x] Another person can rerun the analysis using your instructions.
+  The report supplies the command and expected output; the learner identified
+  code and uv environment as requirements. The same dataset is also needed,
+  as documented in the report. Locked run was verified on 2026-12-08.
 
 **Useful starting points**
 
