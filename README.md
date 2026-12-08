@@ -17,14 +17,18 @@ Track completed tasks and your next step in the
 Change `- [ ]` to `- [x]` in the plan, or simply say the task is done in chat.
 No written recap is required.
 
-1. Read the [starting requirements](LEARNING_PATH.md#starting-requirements--before-the-first-exercise)
-   and install the required tools, then [prepare your local Python environment](LEARNING_PATH.md#local-python-setup).
-   Follow the [Phase 0 order](LEARNING_PATH.md#phase-0-order).
-2. Try the [first local exercise](LEARNING_PATH.md#first-local-exercise).
-   Predict the count for four sample measurements, then run
-   `uv run latency.py` to check it. This runs entirely on your computer.
-3. Continue with the rest of Phase 0 in the [learning path](LEARNING_PATH.md).
-   Use its exit check to decide when you are ready for the first cloud phase.
+The current next task is the Phase 6 local batch exercise. Earlier phases and
+their results remain in the learning plan. To explore the repository:
+
+1. Use [the learning path](LEARNING_PATH.md#progress-overview) for completed
+   work, current setup requirements, and the next exercise.
+2. Find the synthetic latency scripts, notebook, data, and tests in
+   [`labs/data-preparation/`](labs/data-preparation/). From the repository root,
+   run `uv run --locked python -m unittest discover -s labs/data-preparation -p 'test_prepare_latency.py' -v`.
+3. Find the housing model and its results in
+   [`labs/ml-baseline/`](labs/ml-baseline/). Run
+   `uv run --locked --package ml-baseline python labs/ml-baseline/baseline.py`.
+   The first dataset load needs internet access.
 4. Use the [AI workflow](AI_WORKFLOW.md) when asking for help or reviewing a
    change. Edit the shared assistant rules in [AGENTS.md](AGENTS.md).
 

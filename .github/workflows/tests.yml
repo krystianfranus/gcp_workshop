@@ -27,4 +27,4 @@ jobs:
         run: uv sync --locked
 
       - name: Run tests
-        run: uv run --locked python -m unittest -v test_prepare_latency
+        run: uv run --locked python -m unittest discover -s labs/data-preparation -p 'test_prepare_latency.py' -v

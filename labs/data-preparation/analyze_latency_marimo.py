@@ -27,7 +27,7 @@ def _(mo):
 
 @app.cell
 def _(Path, csv):
-    data_path = Path("response_times.csv")
+    data_path = Path("labs/data-preparation/response_times.csv")
     with data_path.open(newline="", encoding="utf-8") as _file:
         response_times_ms = [int(_row["duration_ms"]) for _row in csv.DictReader(_file)]
 

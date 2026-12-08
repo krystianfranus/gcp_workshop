@@ -7,6 +7,7 @@ env/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+labs/data-preparation/response_times_clean.csv
 .ipynb_checkpoints/
 
 # marimo-generated session snapshots and persistent caches

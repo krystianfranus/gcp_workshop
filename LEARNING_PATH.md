@@ -5,11 +5,12 @@
 **Current phase:** Phase 5 complete — machine learning fundamentals and a
 local baseline (2026-12-08). Phases 0–5 and their applicable exit checks are
 complete. The Pub/Sub/Dataflow extension was completed conceptually.
-**Next learning task:** The learner selected a batch program for Phase 6.
-Pause implementation until after the requested curriculum review, then
-document the batch lab's tools and verification before assigning it. Container
-and cloud deployment preparation come later. The dataset choice is not a
-capstone choice.
+**Next learning task:** Begin Phase 6 with the learner-selected local batch
+program. Prepare a small feature-input CSV and define its prediction-output
+contract before implementation; preparation is documented in Phase 6. Then
+cover networking, a bounded cloud data lifecycle, and a container/deployment.
+Scheduling and failure recovery follow in Phase 9. The dataset choice is not
+a capstone choice.
 PR #3 was opened manually; Actions run 47703838245 succeeded for c9fec6c.
 PR #3 was merged manually by the learner on 2026-12-06; verified through
 the GitHub API (merge commit 9dcce20). Local main has not yet been synced.
@@ -314,8 +315,8 @@ The first script uses only built-in Python features.
   Confirmed complete by the learner.
 
 A service recorded four response times in milliseconds. How many exceeded
-100 ms? Predict the count first. Open `latency.py` in the workspace folder.
-If you're starting from an empty folder, save the following as `latency.py`.
+100 ms? Predict the count first. Open `labs/data-preparation/latency.py` in the workspace folder.
+If you're starting from an empty folder, save the following as `labs/data-preparation/latency.py`.
 
 ```python
 response_times_ms = [80, 100, 120, 160]
@@ -327,8 +328,8 @@ for duration in response_times_ms:
 print(slow_count)
 ```
 
-For the original `> 100` example above, run `uv run latency.py` and expect `2`.
-The repository's completed `latency.py` already uses `>= 100` and prints `3`.
+For the original `> 100` example above, run `uv run labs/data-preparation/latency.py` and expect `2`.
+The repository's completed `labs/data-preparation/latency.py` already uses `>= 100` and prints `3`.
 With the file open in VS Code, choose **Run Python File
 in Terminal** and check that you get the same count. Change the question to
 “how many took **at least** 100 ms?” Adjust the comparison and run it again.
@@ -422,7 +423,7 @@ Before switching branches locally, preserve uncommitted work. Synchronize local
 - [x] In the environment you verified above, write a small notebook or script
   that loads synthetic data, checks it, and calculates summary statistics.
   Completed: CSV loading, data validation, and summary statistics in
-  `analyze_latency.py`; confirmed by the learner, including invalid-data checks.
+  `labs/data-preparation/analyze_latency.py`; confirmed by the learner, including invalid-data checks.
 - [x] Use an AI assistant as a learning partner from this first exercise. Start
   by asking one to explain a concept or propose an approach; then write or
   request one small change and inspect it before running it.
@@ -581,12 +582,12 @@ instead of `.venv/bin/python`; `uv run` avoids that platform-specific path.
    uv sync --locked
    uv tree --locked
    uv run --locked python -c "import sys, ipykernel; print(sys.executable); print(ipykernel.__version__)"
-   uv run --locked latency.py
-   uv run --locked analyze_latency.py
+   uv run --locked labs/data-preparation/latency.py
+   uv run --locked labs/data-preparation/analyze_latency.py
    ```
 
    Expect successful synchronization, a dependency tree including ipykernel,
-   a `.venv` interpreter and version `7.4.0`, count `3` from latency.py, and
+   a `.venv` interpreter and version `7.4.0`, count `3` from labs/data-preparation/latency.py, and
    the same CSV statistics as before. Exact synchronization removes packages
    not declared by the project, which is why the inventory comes first.
    A stale lockfile causes `--locked` to fail rather than silently updating it.
@@ -617,7 +618,7 @@ then verify that it works without hidden state from earlier cell executions.
 This is required practice, separate from the completed conceptual introduction.
 
 Required: the existing VS Code, Microsoft Python extension, uv, Python 3.13
-environment in `.venv`, and the repository's synthetic `response_times.csv`.
+environment in `.venv`, and the repository's synthetic `labs/data-preparation/response_times.csv`.
 Add the **Jupyter** extension published by Microsoft (`ms-toolsai.jupyter`)
 and the `ipykernel` Python package. Follow the official
 [VS Code notebook setup](https://code.visualstudio.com/docs/datascience/jupyter-notebooks)
@@ -643,8 +644,8 @@ not required for this first lab; later dependencies will be introduced separatel
    Expect an interpreter path inside this repository's `.venv` and a version
    number, without an import error. Track dependencies through `pyproject.toml`
    and `uv.lock` after the migration.
-3. Create a notebook and save it as `analyze_latency.ipynb` in the repository
-   root. Select **Select Kernel → Python Environments** and this project's
+3. Create a notebook and save it as `labs/data-preparation/analyze_latency.ipynb`.
+   Open the repository root in VS Code. Select **Select Kernel → Python Environments** and this project's
    `.venv`. Verify in a code cell:
 
    ```python
@@ -653,19 +654,19 @@ not required for this first lab; later dependencies will be introduced separatel
 
    print(sys.executable)
    print(Path.cwd())
-   print(Path("response_times.csv").is_file())
+   print(Path("labs/data-preparation/response_times.csv").is_file())
    ```
 
    Expect the `.venv` interpreter, repository root, and `True`. If the working
    directory differs, correct it before loading data; do not assume paths are
    resolved relative to the notebook file.
 4. Add a Markdown cell describing the analysis in English. Split the existing
-   `analyze_latency.py` into cells for CSV loading, validation, and statistics.
+   `labs/data-preparation/analyze_latency.py` into cells for CSV loading, validation, and statistics.
    Keep the script intact. Replace its `Path(__file__).with_name(...)` with
-   `Path("response_times.csv")`: interactive notebook cells do not provide
+   `Path("labs/data-preparation/response_times.csv")`: interactive notebook cells do not provide
    the script's `__file__` variable.
 5. Run the cells top to bottom and compare the measurements, count, average,
-   minimum, and maximum with `.venv/bin/python analyze_latency.py`.
+   minimum, and maximum with `.venv/bin/python labs/data-preparation/analyze_latency.py`.
    Expect matching values.
 6. Restart the kernel, then choose **Run All**. Expect the same results with
    no missing-variable errors. Explain why this checks for hidden execution
@@ -680,7 +681,7 @@ runtime lifecycle, and costs.
 #### Optional notebook comparison — Phase 0, step 6 extension
 
 Approved by the learner on 2026-12-04. Compare the existing Jupyter notebook
-with `analyze_latency_marimo.py` using the same synthetic `response_times.csv`.
+with `labs/data-preparation/analyze_latency_marimo.py` using the same synthetic `labs/data-preparation/response_times.csv`.
 This does not reopen completed Phase 0 requirements. The learner chose marimo
 in VS Code for local notebooks; retain Jupyter basics for `.ipynb` environments.
 The optional introduction is now closed: the learner found further isolated
@@ -701,7 +702,7 @@ identifier `marimo-team.vscode-marimo`, from the
 Keep the project in its existing Linux/WSL environment; when using WSL,
 install the extension in that environment if prompted. Save browser edits and
 stop the browser server with Ctrl+C before switching editors for this lab.
-Open `analyze_latency_marimo.py`, then use the command palette action
+Open `labs/data-preparation/analyze_latency_marimo.py`, then use the command palette action
 **marimo: Open as marimo notebook**. Select the project's `.venv/bin/python`
 with marimo installed; keep using the existing project environment rather than
 creating a separate notebook sandbox. Verify that cells and outputs are shown
@@ -715,7 +716,7 @@ Additional language/formatting extensions are optional, not prerequisites.
 ##### Beginner practice — creating a code cell (optional Phase 0 extension)
 
 Required setup: the VS Code extension and project environment described above,
-with `analyze_latency_marimo.py` open as a notebook. No new installation,
+with `labs/data-preparation/analyze_latency_marimo.py` open as a notebook. No new installation,
 account, dependency, or cloud resource is needed. The official extension
 installation link and verification steps are in the preceding setup section.
 
@@ -842,7 +843,7 @@ restore the recorded environment instead:
 ```sh
 uv sync --locked
 uv run --locked marimo --version
-uv run --locked python -c "import sys; from pathlib import Path; print(sys.executable); print(Path('response_times.csv').is_file())"
+uv run --locked python -c "import sys; from pathlib import Path; print(sys.executable); print(Path('labs/data-preparation/response_times.csv').is_file())"
 ```
 
 Expect a marimo version, an interpreter inside this project's `.venv`, and
@@ -850,12 +851,12 @@ Expect a marimo version, an interpreter inside this project's `.venv`, and
 
 - **Skipped (optional):** Run the setup verification commands above and check their expected outputs
   — skipped (optional comparison; separate command checks not confirmed).
-- [x] Open `uv run --locked marimo edit analyze_latency_marimo.py`.
+- [x] Open `PYTHONPATH=labs/data-preparation uv run --locked marimo edit labs/data-preparation/analyze_latency_marimo.py`.
   The terminal starts a local server; open the local URL it prints if the
   browser does not open automatically. Expect editable code cells and outputs.
   Learner confirmed seeing the code and average `115.00 ms` in the browser.
 - **Skipped (optional):** Compare baseline results with the existing Jupyter notebook or
-  `uv run --locked python analyze_latency.py` — skipped (optional; direct
+  `uv run --locked python labs/data-preparation/analyze_latency.py` — skipped (optional; direct
   comparison not confirmed, although expected marimo outputs were confirmed).
   Reference results: measurements `[80, 100, 120, 160]`,
   count `4`, average `115.00 ms`, minimum `80 ms`, maximum `160 ms`.
@@ -867,7 +868,7 @@ Expect a marimo version, an interpreter inside this project's `.venv`, and
   without manually running its cell. The independent average stays `115.00 ms`.
   Restore `100` and run the cell again; expect `2`.
 - [x] Save the notebook, stop the local server with Ctrl+C, and run
-  `uv run --locked python analyze_latency_marimo.py` from the repository root.
+  `uv run --locked python labs/data-preparation/analyze_latency_marimo.py` from the repository root.
   Expect the same baseline statistics and slow count `2` after restoring `100`.
   Learner confirmed all listed script outputs, including average `115.00 ms`
   and slow count `2`.
@@ -1473,7 +1474,7 @@ separate pricing/permission/cleanup review first. This naming exercise creates
 nothing and needs no cleanup.
 
 At the learner's request, the assistant prepared this proposed layout on
-2026-12-05 for the existing synthetic `response_times.csv` with `duration_ms`:
+2026-12-05 for the existing synthetic `labs/data-preparation/response_times.csv` with `duration_ms`:
 
 | Stage | Proposed name | Contents |
 | --- | --- | --- |
@@ -1742,7 +1743,7 @@ cleanup targets.
 #### Preparation — local table and chart lab (2026-12-06)
 
 Required: existing Linux/WSL environment, uv, Python 3.13, marimo, Matplotlib,
-`response_times.csv`, and `analyze_latency_marimo.py`. Run from the repository
+`labs/data-preparation/response_times.csv`, and `labs/data-preparation/analyze_latency_marimo.py`. Run from the repository
 root. VS Code is the existing editor; its marimo integration is optional.
 No cloud account, resources, permissions, or cleanup are needed.
 
@@ -1758,12 +1759,12 @@ checked the existing `.venv` directly: Python 3.13.7, marimo 0.26.1,
 Matplotlib 3.11.2. No installation was run.
 
 Exercise for the first Do item: open the existing notebook from the project
-root using `uv run marimo edit analyze_latency_marimo.py`. Add a marimo table
+root using `PYTHONPATH=labs/data-preparation uv run marimo edit labs/data-preparation/analyze_latency_marimo.py`. Add a marimo table
 of `response_times_ms` and a Matplotlib bar chart with measurement number on
 the x axis and duration in ms on the y axis. Expect four rows/bars: 80, 100,
 120, 160 ms; the existing mean is 115 ms. This connects individual observations
 to summary statistics. Save and rerun; inspect the table/chart visually and
-run `uv run python analyze_latency_marimo.py` without errors. No new test
+run `uv run python labs/data-preparation/analyze_latency_marimo.py` without errors. No new test
 framework is needed. Learner confirmed the exercise works on 2026-12-06.
 
 
@@ -1781,7 +1782,7 @@ sample and 15.0 for `[10, 20]`. Call it with `[]` in a temporary cell, inspect
 the `ZeroDivisionError` traceback, then add an explicit empty-list check that
 raises `ValueError("At least one measurement is required.")`. Retry the empty
 input to observe the clearer error, then remove the intentional failing cell.
-Rerun the notebook and `uv run python analyze_latency_marimo.py`; expect the
+Rerun the notebook and `uv run python labs/data-preparation/analyze_latency_marimo.py`; expect the
 original results and no unhandled errors. Learner confirmed completion of the
 assigned exercise on 2026-12-06; the saved function includes the empty-input guard.
 
@@ -1793,50 +1794,50 @@ root as the previous labs. No new installation, dependencies, accounts, or
 cloud resources. Existing installation links and version checks above apply.
 See the [Python modules tutorial](https://docs.python.org/3/tutorial/modules.html).
 
-Create `latency_stats.py` beside the notebook and move `calculate_average`
+Create `labs/data-preparation/latency_stats.py` beside the notebook and move `calculate_average`
 there as an ordinary Python function, preserving its empty-input guard.
 Do not copy marimo's `@app.function` decorator or generated cell wrappers.
 Replace the notebook's function definition with
 `from latency_stats import calculate_average` in a notebook cell. Keep existing
 calls. Verify from the repository root with
-`uv run python -c "from latency_stats import calculate_average; print(calculate_average([10, 20]))"`;
+`PYTHONPATH=labs/data-preparation uv run python -c "from latency_stats import calculate_average; print(calculate_average([10, 20]))"`;
 expect 15.0. Save, stop the marimo editor process, and reopen it using
-`uv run marimo edit analyze_latency_marimo.py`, then execute all cells in the
+`PYTHONPATH=labs/data-preparation uv run marimo edit labs/data-preparation/analyze_latency_marimo.py`, then execute all cells in the
 fresh session. Expect the existing table/chart and 115 ms mean without errors.
-Finally run `uv run python analyze_latency_marimo.py`; expect success and the
+Finally run `uv run python labs/data-preparation/analyze_latency_marimo.py`; expect success and the
 same summary statistics. The fresh session checks independence from old
 in-memory definitions. Learner confirmed completion on 2026-12-06.
 
 
 #### Preparation — CSV preparation script (2026-12-06)
 
-Required: existing Python 3.13 and uv, editor, and `latency_stats.py`; use the
+Required: existing Python 3.13 and uv, editor, and `labs/data-preparation/latency_stats.py`; use the
 same local environment and repository root as previous labs. No new packages,
 accounts, cloud resources, or installation. Existing setup references apply;
 verify `uv run python --version` (3.13.x) and
-`uv run python -c "import csv; from pathlib import Path; from latency_stats import calculate_average; print(calculate_average([10, 20]))"`
+`PYTHONPATH=labs/data-preparation uv run python -c "import csv; from pathlib import Path; from latency_stats import calculate_average; print(calculate_average([10, 20]))"`
 (expected 15.0). References: [csv](https://docs.python.org/3/library/csv.html)
 and [exception handling](https://docs.python.org/3/tutorial/errors.html#handling-exceptions).
 
-Create `response_times_raw.csv` with header `duration_ms` and seven data rows:
+Create `labs/data-preparation/response_times_raw.csv` with header `duration_ms` and seven data rows:
 `80`, ` 100 `, `NA`, `-5`, `abc`, `120`, `160`. NA is this synthetic sample's
 missing-value marker. Preserve the existing clean CSV and notebook.
-Create `prepare_latency.py` using standard-library csv and pathlib and the
+Create `labs/data-preparation/prepare_latency.py` using standard-library csv and pathlib and the
 existing mean function. Require exactly one column named duration_ms; a wrong
 header or a row with the wrong number of fields must stop the run with a
 clear ValueError before writing output. Strip surrounding whitespace, parse
 integers, and reject missing, non-integer, or negative values, counting each
 rejected row once. Keep repeated values: equal durations need not be duplicate
 measurements. If no valid values remain, fail before writing output.
-Only after validation, write `response_times_clean.csv` with header duration_ms
+Only after validation, write `labs/data-preparation/response_times_clean.csv` with header duration_ms
 and normalized integers; overwrite this generated output on reruns, never the
 input. Report input/accepted/rejected counts and the mean of accepted values.
 
-Run `uv run python prepare_latency.py`: expect 7 input rows, 4 accepted,
+Run `uv run python labs/data-preparation/prepare_latency.py`: expect 7 input rows, 4 accepted,
 3 rejected, mean 115.00 ms, and output values 80, 100, 120, 160 in input order.
 Rerun to check output is replaced rather than appended. Automated edge-case
 tests follow in the next plan item. On 2026-12-06, the assistant created
-`prepare_latency.py` at the learner's request and verified sample output/counts,
+`labs/data-preparation/prepare_latency.py` at the learner's request and verified sample output/counts,
 rerun behavior, invalid headers/field counts, no valid values, missing values,
 zeros/duplicates, and input-path protection using temporary files. The learner
 confirmed the script works on 2026-12-06.
@@ -1844,8 +1845,8 @@ confirmed the script works on 2026-12-06.
 
 #### Preparation — local automated tests (2026-12-06)
 
-Required: existing Python 3.13/uv environment, editor, `prepare_latency.py`,
-and `latency_stats.py`; run from the project root. No new packages, accounts,
+Required: existing Python 3.13/uv environment, editor, `labs/data-preparation/prepare_latency.py`,
+and `labs/data-preparation/latency_stats.py`; run from the project root. No new packages, accounts,
 or cloud resources. unittest and tempfile are part of Python's standard
 library, so existing Python installation instructions apply. Verify with
 `uv run python -c "import unittest, tempfile; print('Test tools available')"`;
@@ -1853,12 +1854,12 @@ expect `Test tools available`.
 References: [unittest](https://docs.python.org/3/library/unittest.html) and
 [TemporaryDirectory](https://docs.python.org/3/library/tempfile.html#tempfile.TemporaryDirectory).
 
-Create `test_prepare_latency.py` with three independent unittest cases using
+Create `labs/data-preparation/test_prepare_latency.py` with three independent unittest cases using
 temporary input/output paths: surrounding whitespace is normalized to integer
 CSV values; a missing `NA` value is rejected while a valid value survives; an
 incorrect header raises ValueError without creating output. Compare parsed
 CSV rows, not platform-dependent newline bytes. Run
-`uv run python -m unittest -v test_prepare_latency`; expect three tests and OK.
+`uv run python -m unittest discover -s labs/data-preparation -p 'test_prepare_latency.py' -v`; expect three tests and OK.
 Metrics printed by the function may appear alongside test results. Temporarily
 change an expected value to a wrong value, rerun to observe FAIL, then restore
 it and rerun to OK. This demonstrates that the checks detect a disagreement.
@@ -1882,7 +1883,7 @@ Official [Actions settings guide](https://docs.github.com/en/repositories/managi
 Prepared `.github/workflows/tests.yml` triggers on pull_request. A standard
 GitHub-hosted Ubuntu runner checks out code, installs uv 0.13.10 and Python
 3.13, runs `uv sync --locked`, then
-`uv run --locked python -m unittest -v test_prepare_latency`.
+`uv run --locked python -m unittest discover -s labs/data-preparation -p 'test_prepare_latency.py' -v`.
 The locked flag prevents silently changing the dependency lockfile.
 Official [uv setup instructions](https://docs.astral.sh/uv/guides/integration/github/).
 Action revisions are pinned to verified commit hashes. Token permissions are
@@ -1904,14 +1905,14 @@ test step both succeeded. The learner created the PR manually.
 Publication preparation (2026-12-06): learner authorized commit, push, and PR.
 The branch is `phase-4-data-preparation`; include the notebook, source modules,
 raw synthetic CSV, tests, project dependencies/lockfile, workflow, and this plan.
-Keep generated `response_times_clean.csv` local. No authenticated GitHub API
+Keep generated `labs/data-preparation/response_times_clean.csv` local. No authenticated GitHub API
 connection is available to the assistant; PR creation requires the browser
 form or a connected GitHub integration. SSH Git publication is separate from
 API authentication. Do not mark the PR or CI run complete without verification.
 
 #### Preparation — local SQL/Python comparison (2026-12-06)
 
-Required: existing Python 3.13/uv and latency_stats.py, terminal in the project
+Required: existing Python 3.13/uv and labs/data-preparation/latency_stats.py, terminal in the project
 root. Use standard-library sqlite3 with an in-memory database; no new install,
 account, cloud resource, or cost. Existing Python setup references apply.
 Verify `uv run python -c "import sqlite3; print(sqlite3.sqlite_version)"`;
@@ -1973,7 +1974,7 @@ complete. The final repeatability exercise was subsequently confirmed on
 Use the existing local environment and prepare_latency module; no new tools,
 installation, or cloud actions. In a Python snippet run via `uv run python -`,
 use tempfile.TemporaryDirectory and pathlib, call prepare_latency twice with
-the existing response_times_raw.csv and a temporary output path, and compare
+the existing labs/data-preparation/response_times_raw.csv and a temporary output path, and compare
 output bytes before and after the second run. Expect the same 7/4/3 counts,
 115.00 ms mean, and `Repeatable output: True`. This preserves the learner's
 existing output and tests reruns from unchanged input without appending rows.
@@ -2191,7 +2192,23 @@ The learner confirmed the report task on 2026-12-08. A report was saved in
 
 ### Phase 6 — Containers and a first deployment
 
-**Typical duration:** 2–3 weeks
+**Typical duration:** 3–5 weeks
+
+#### Preparation — first local batch lab
+
+Use the existing Linux/WSL repository environment with Python 3.13, uv, and
+the `ml-baseline` workspace project. No new account, package, cloud resource,
+or cost is required. Official setup references remain the
+[Python downloads](https://www.python.org/downloads/) and
+[uv installation](https://docs.astral.sh/uv/getting-started/installation/).
+From the repository root, verify `uv --version` prints a version and
+`uv run --locked --package ml-baseline python labs/ml-baseline/baseline.py`
+prints 20,640 rows with linear-regression test MAE near 0.533. Use a small
+synthetic CSV containing only the eight documented model input features, never
+the target. Define the output as one prediction per input row with a stable row
+identifier and explicit units. Later verify a repeat run yields the same
+predictions and an invalid schema fails clearly. Container tools are not
+required for this first local task.
 
 **Learn**
 
@@ -2201,22 +2218,39 @@ The learner confirmed the report task on 2026-12-08. A report was saved in
   runtime configuration.
 - Cloud Run as a serverless option for containerized services and jobs.
 - Artifact Registry as a place to store container images.
+- Basic networking for a deployment: VPC, public/private addresses, ingress,
+  egress, and how a service reaches other services.
+- A complete data lifecycle: land a file, load a table, transform and validate,
+  then remove temporary resources.
 
 **Do**
 
-- [ ] Wrap the local baseline in a minimal, tested prediction API or batch
-  program.
+- [ ] Wrap the local model in the learner-selected batch program. Read a small
+  feature-input CSV, write identifiable predictions with units, and test the
+  input schema and repeatability.
+- [ ] Before any cloud deployment, trace the batch job's inbound and outbound
+  connections; explain VPC, public/private access, ingress, egress, and the
+  permission boundary. Start with a diagram and read-only checks.
+- [ ] After the local batch works, complete one small, bounded Cloud Storage to
+  BigQuery lifecycle: sample object, table, SQL transformation/data-quality
+  check, and verified cleanup. Before creating anything, document current
+  pricing, required permissions, exact resources, and cleanup, then obtain the
+  learner's explicit request for those cloud actions.
 - [ ] Set up Docker or Podman and check that the engine responds to `docker info`
   or `podman info`. Build and run the container locally, then send it the
   same sample input you used to test the Python program.
 - [ ] Read Cloud Run and Artifact Registry pricing and cleanup guidance.
 - [ ] Deploy only after understanding which resources the deployment creates and
-  how to remove them. Use a disposable learning project and a sample input.
-- [ ] Inspect logs, test a health endpoint, and remove resources when done.
+  how to remove them. Use the existing learning project unless the learner
+  explicitly chooses another project, and use only sample input.
+- [ ] Inspect logs and job status, test the batch result, and remove resources
+  when done. A health endpoint applies only if an API is chosen later.
 
 **Exit check**
 
-- [ ] You can describe the request and response shape and test it locally.
+- [ ] You can describe the batch input/output contract and test it locally.
+- [ ] You can trace the cloud sample from object to table to checked result,
+  explain its network access, and verify cleanup.
 - [ ] You can explain what is in the image and how the service gets configuration.
 - [ ] You can find the deployed revision, logs, and associated resources, then
   verify cleanup.
@@ -2227,6 +2261,8 @@ The learner confirmed the report task on 2026-12-08. A report was saved in
 - [Deploy a Python service to Cloud Run](https://cloud.google.com/run/docs/quickstarts/build-and-deploy/deploy-python-service)
 - [Artifact Registry overview](https://cloud.google.com/artifact-registry/docs/overview)
 - [Cloud Run pricing](https://cloud.google.com/run/pricing)
+- [VPC overview](https://cloud.google.com/vpc/docs/vpc)
+- [Load data from Cloud Storage into BigQuery](https://cloud.google.com/bigquery/docs/loading-data-cloud-storage-csv)
 
 <a id="phase-7"></a>
 
@@ -2340,6 +2376,8 @@ credit covers it for your signup or upgrade date.
   keys.
 - Logs, metrics, traces, alerting, service health, and model-quality
   monitoring.
+- Batch scheduling and orchestration: dependencies, retries, idempotence,
+  failed-run detection, and rerunning safely.
 - Data access, retention, privacy, responsible ML, and incident basics.
 
 **Do**
@@ -2355,6 +2393,10 @@ credit covers it for your signup or upgrade date.
   secrets as a shortcut.
 - [ ] Create an operational checklist covering deploy, verify, rollback, cost
   review, and cleanup.
+- [ ] First run the local batch on a simple schedule or simulated repeated
+  runs. Make a duplicate run safe, inject one failure, and document how to
+  detect, retry, and recover it. Then compare a managed scheduler/workflow
+  option conceptually; prepare cost and permissions before any cloud setup.
 - [ ] Review data handling and document what should never be used in a learning
   project.
 
@@ -2365,6 +2407,8 @@ credit covers it for your signup or upgrade date.
   deployment.
 - [ ] You can explain how the CI identity receives access without a stored
   private key.
+- [ ] You can explain what happens when a scheduled batch fails or runs twice,
+  and show how to recover without duplicate or missing results.
 
 **Useful starting points**
 
@@ -2374,6 +2418,7 @@ credit covers it for your signup or upgrade date.
 - [Cloud Monitoring overview](https://cloud.google.com/monitoring/docs)
 - [Google Cloud Well-Architected Framework](https://cloud.google.com/architecture/framework)
 - [Google Cloud security best practices](https://cloud.google.com/security/best-practices)
+- [Workflows overview](https://cloud.google.com/workflows/docs/overview)
 
 <a id="phase-10"></a>
 
@@ -2417,10 +2462,10 @@ skill level, learning value, data availability, and a cost plan.
 - [ ] The architecture is understandable, and every managed service has a reason
   for being there.
 
-## Suggested workspace evolution
+## Workspace layout
 
-Keep the repository small at first. Add directories only when a lab needs
-them. A possible shape later in the course:
+Keep the repository small and add directories only for actual exercises. The
+current tracked structure is:
 
 ```text
 .
@@ -2429,19 +2474,23 @@ them. A possible shape later in the course:
 ├── AI_WORKFLOW.md
 ├── AGENTS.md
 ├── .github/
-│   └── copilot-instructions.md
+│   ├── copilot-instructions.md
+│   └── workflows/tests.yml
 ├── labs/
-│   ├── python-foundations/
-│   ├── bigquery/
 │   ├── data-preparation/
-│   ├── ml-baseline/
-│   └── deployment/
-├── infra/                 # Only when infrastructure-as-code is introduced
-└── notes/                 # Non-sensitive learning notes
+│   └── ml-baseline/
+├── pyproject.toml
+└── uv.lock
 ```
 
-Do not create all of these folders in advance. Let the exercises determine
-what the workspace needs.
+The Phase 0 Python files now live in `labs/data-preparation/`; no future task
+requires a separate `python-foundations/` directory. Phase 3 BigQuery work
+used the Console and did not create local lab files, so there is no
+`labs/bigquery/` directory. Create one only if a later SQL exercise produces
+queries or other files worth tracking. A deployment directory may be useful
+when Phase 6 produces a container recipe or batch packaging files; choose its
+location then. Create `infra/` only for actual Phase 8 Terraform files. Save
+personal notes only if requested; no `notes/` directory is required.
 
 ## Preparation before every new lab
 
