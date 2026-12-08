@@ -2,14 +2,16 @@
 
 ## Progress overview
 
-**Current phase:** Phase 4 started — data preparation and repeatable analysis
-(2026-12-06). Phases 0–3 and their applicable exit checks are complete.
-**Next learning task:** Open the prepared PR from `phase-4-data-preparation`
-into `main` and verify the `Python tests` Actions run. Commit, push, and PR
-creation were explicitly authorized on 2026-12-06; merge was not authorized.
-The workflow is prepared locally; its first GitHub run is still pending.
-The first four Phase 4 exercises and all three local tests were confirmed
-complete on 2026-12-06; CI verification and phase exit checks remain open.
+**Current phase:** Phase 5 — machine learning fundamentals and a local baseline.
+Phases 0–4 and their applicable exit checks are complete. The optional Pub/Sub
+and Dataflow extension was completed conceptually on 2026-12-08.
+**Next learning task:** Use the learner-selected California housing dataset for
+the first local Phase 5 regression exercise. Define the prediction goal, unit,
+features, and a simple baseline before training a model. This is not a capstone
+choice.
+PR #3 was opened manually; Actions run 47703838245 succeeded for c9fec6c.
+PR #3 was merged manually by the learner on 2026-12-06; verified through
+the GitHub API (merge commit 9dcce20). Local main has not yet been synced.
 
 **Environment:** The learner uses the existing `My First Project`, created at
 Free Trial signup and linked to the trial billing account. Do not create a
@@ -30,6 +32,13 @@ public and synthetic data with a 50 MB per-query cap and confirmed Phase 3
 SQL ability. Explain briefly why each new exercise matters before giving its
 steps. Inspect uncommitted changes before editing; no commit, push, or merge
 was requested for the current plan changes.
+**Teaching adjustment (2026-12-06):** The learner reports substantial prior
+Python experience. Avoid line-by-line explanations of basic Python syntax by
+default; focus on data engineering, SQL/cloud execution tradeoffs, testing,
+and unfamiliar concepts. The learner explicitly clarified that this must not
+reduce SQL practice: the objective remains advanced Google Cloud proficiency,
+including SQL and choosing appropriate managed services. Keep a calm,
+progressive pace. This does not imply completion of remaining topics.
 **Notebook choice:** Use marimo in VS Code for future local notebooks; retain
 Jupyter basics for `.ipynb` environments. Learn further marimo features within
 data analysis and ML labs rather than through a separate beginner mini-notebook.
@@ -66,7 +75,7 @@ are a syllabus, not a separate checklist.
 - [x] [Phase 1 — Account, billing awareness, and the resource model](#phase-1)
 - [x] [Phase 2 — Identity, authentication, and secure local development](#phase-2)
 - [x] [Phase 3 — Cloud Storage and BigQuery foundations](#phase-3)
-- [ ] [Phase 4 — Data preparation and repeatable analysis](#phase-4)
+- [x] [Phase 4 — Data preparation and repeatable analysis](#phase-4)
 - [ ] [Phase 5 — Machine learning fundamentals and a local baseline](#phase-5)
 - [ ] [Phase 6 — Containers and a first deployment](#phase-6)
 - [ ] [Phase 7 — Managed ML and MLOps concepts](#phase-7)
@@ -1888,7 +1897,9 @@ not evidence of a successful GitHub run or fresh-runner dependency installation.
 After explicit publication authorization, include the required source modules,
 tests, dependency files, and workflow in a reviewed PR. Expect a `Python tests`
 workflow with a successful tests job and `Ran 3 tests` / `OK` in its logs.
-The CI completion checkbox remains open until that run is verified.
+CI verified on 2026-12-06 via the public GitHub API: PR #3 was open then and
+run 47703838245 succeeded for head c9fec6c. Dependency installation and the
+test step both succeeded. The learner created the PR manually.
 Publication preparation (2026-12-06): learner authorized commit, push, and PR.
 The branch is `phase-4-data-preparation`; include the notebook, source modules,
 raw synthetic CSV, tests, project dependencies/lockfile, workflow, and this plan.
@@ -1896,6 +1907,105 @@ Keep generated `response_times_clean.csv` local. No authenticated GitHub API
 connection is available to the assistant; PR creation requires the browser
 form or a connected GitHub integration. SSH Git publication is separate from
 API authentication. Do not mark the PR or CI run complete without verification.
+
+#### Preparation — local SQL/Python comparison (2026-12-06)
+
+Required: existing Python 3.13/uv and latency_stats.py, terminal in the project
+root. Use standard-library sqlite3 with an in-memory database; no new install,
+account, cloud resource, or cost. Existing Python setup references apply.
+Verify `uv run python -c "import sqlite3; print(sqlite3.sqlite_version)"`;
+expect a SQLite version without import errors. Official
+[sqlite3 documentation](https://docs.python.org/3/library/sqlite3.html).
+
+Use synthetic measurements 80, 100, 120, 160. In Python filter values strictly
+greater than 100 and calculate their mean with calculate_average. In SQLite,
+create an in-memory measurements table with one duration_ms INTEGER column,
+insert the same four values, and SELECT AVG(duration_ms) with WHERE duration_ms
+> 100. Both results should be 140.0; exactly 100 is excluded. Discuss which
+expression is clearer and why data location and volume affect where to run it.
+SQLite is a local SQL engine, not BigQuery; no Google Cloud query is involved.
+The learner compared the expressions on 2026-12-06, preferring Python due to
+greater prior experience and identifying likely performance benefits of SQL in
+BigQuery. Assistant clarified that execution engine, data location, volume,
+and transfer matter, rather than SQL being inherently faster. Execution of
+the optional demonstration is not independently confirmed. Phase exit checks
+remain open.
+
+#### Conceptual lesson — Pub/Sub and Dataflow (2026-12-06)
+
+No installation, account action, or cloud resource is required. Discuss a
+hypothetical stream of response-time events: publishers send messages to a
+Pub/Sub topic; consumers receive them through subscriptions. Dataflow can
+process that stream, validate records, calculate time-window aggregates, and
+write results to BigQuery. Distinguish batch (bounded input) from streaming
+(continuing arrivals), and messaging from processing. Dataflow runs Apache
+Beam pipelines at scale for both batch and streaming; Python familiarity does
+not replace learning SQL or cloud architecture.
+Official references checked on 2026-12-06:
+[Pub/Sub](https://docs.cloud.google.com/pubsub/docs/overview) and
+[Dataflow](https://docs.cloud.google.com/dataflow/docs/overview).
+
+Assessment: explain whether the current seven-row local CSV preparation needs
+Pub/Sub/Dataflow and why; contrast it with continuous events requiring ongoing
+windowed aggregation. This assesses the conceptual task and managed-processing
+exit check. Learner identified the static input and contrasted it with
+continuing arrivals on 2026-12-06. Assistant clarified that periodic batches
+can still use scripts/SQL; streaming latency, scale, and processing requirements
+drive service selection. No deployment was assigned.
+
+#### Conceptual exit review — data leakage
+
+No tools, installation, or cloud actions. Explain train data (fit the model
+and learned preprocessing), validation data (choose settings), and test data
+(final evaluation). Introduce leakage as information unavailable at prediction
+time, or evaluation information improperly influencing training. Use a latency
+prediction at request arrival: final duration_ms cannot be an input feature
+when predicting whether that same duration exceeds 100 ms. Ask the learner to
+identify and explain this leak; then discuss fitting imputation/scaling only
+on training data and choosing splits appropriate for time or grouped entities.
+Learner identified duration_ms as leakage on 2026-12-06; that exit check is
+complete. The final repeatability exercise was subsequently confirmed on
+2026-12-06, completing the phase exit checks.
+
+#### Final exit check — repeatability
+
+Use the existing local environment and prepare_latency module; no new tools,
+installation, or cloud actions. In a Python snippet run via `uv run python -`,
+use tempfile.TemporaryDirectory and pathlib, call prepare_latency twice with
+the existing response_times_raw.csv and a temporary output path, and compare
+output bytes before and after the second run. Expect the same 7/4/3 counts,
+115.00 ms mean, and `Repeatable output: True`. This preserves the learner's
+existing output and tests reruns from unchanged input without appending rows.
+Learner confirmed the expected repeatable result on 2026-12-06. All Phase 4
+tasks and exit checks have been reviewed and completed; no pending optional
+exercise remains. This records introductory practice, not production expertise.
+
+#### Optional extension chosen by learner — Pub/Sub and Dataflow foundations
+
+Requested on 2026-12-06 after closing the original phase: the introduction was
+too brief for unfamiliar cloud concepts. Preserve original completion, but
+spend more time on these services before Phase 5. This is curriculum tracking,
+not a request to save personal learning notes.
+
+- [x] Recognize that stopping the analytics consumer does not itself stop
+  archiving through a separate subscription. Confirmed on 2026-12-06.
+- [x] Consolidate publishers/topics/subscriptions and fan-out versus competing
+  consumers; work through ACK timing, redelivery, backlog, and idempotence.
+  Learner confirmed understanding after the worker/backlog example on 2026-12-06.
+- [x] Clarify how external applications integrate as producers/consumers,
+  including native integration, webhook adapters, API polling, and push/pull.
+  Discussed and learner confirmed understanding on 2026-12-08.
+- [x] Work through Beam/Dataflow, batch versus streaming, event time versus
+  processing time, windows, late data, and choosing SQL or a processing pipeline.
+  Learner chose event time for the latency report and periodic SQL when a
+  next-day result suffices; confirmed on 2026-12-08.
+
+Preparation: discussion and illustrative diagrams only; no installation,
+accounts, cloud resources, or deployment. Use the existing synthetic latency
+scenario. Cite official Pub/Sub basics/subscription documentation, Dataflow
+overview/streaming documentation, and BigQuery export-subscription guidance.
+Conceptual extension complete. Any later practical cloud lab requires its own
+setup, permission, current cost, and cleanup preparation.
 
 **Learn**
 
@@ -1926,22 +2036,29 @@ API authentication. Do not mark the PR or CI run complete without verification.
   assertion failure and restore the expected value. Confirmed 2026-12-06.
 - [x] Add tests for missing values and an invalid schema; run all three tests
   locally. Learner confirmed completion on 2026-12-06.
-- [ ] Configure GitHub Actions to run the same tests on pull requests after
-  checking repository Actions availability and documenting CI preparation.
-  Publishing changes still requires an explicit request.
-- [ ] Compare a transformation in SQL and Python; explain which is clearer and
-  where it should run.
-- [ ] Learn the purpose of Dataflow and Pub/Sub conceptually. Treat them as
-  optional until a real workflow needs streaming or distributed processing.
+- [x] Configure GitHub Actions to run the same tests on pull requests.
+  PR #3 was created manually by the learner; run 47703838245 completed
+  successfully for c9fec6c on 2026-12-06. Learner subsequently merged PR #3;
+  merge commit 9dcce20 was verified via the GitHub API.
+- [x] Compare a transformation in SQL and Python; explain which is clearer and
+  where it should run. Discussed on 2026-12-06; Python is more familiar to the
+  learner, with BigQuery-side aggregation identified for data already there.
+- [x] Learn the purpose of Dataflow and Pub/Sub conceptually. Discussed
+  static versus arriving data on 2026-12-06, with the service-selection
+  clarification above. No service deployment or operational proficiency implied.
 
 **Exit check**
 
-- [ ] You can rerun your preparation from a clean input and obtain a predictable
-  result.
-- [ ] You can identify at least one source of data leakage and explain how you
-  would avoid it.
-- [ ] You can state why the workflow needs (or does not need) a managed data
-  processing service.
+- [x] You can rerun your preparation from a clean input and obtain a predictable
+  result. Learner confirmed two runs from unchanged raw input produced identical
+  output in the temporary-file comparison on 2026-12-06.
+- [x] You can identify at least one source of data leakage and explain how you
+  would avoid it. On 2026-12-06, learner identified duration_ms as the input
+  to exclude when predicting whether the same request exceeds 100 ms.
+  Assistant clarified its unavailability at request arrival.
+- [x] You can state why the workflow needs (or does not need) a managed data
+  processing service. Learner identified the current static sample on
+  2026-12-06; its tiny size and simple processing support local execution.
 
 **Useful starting points**
 
@@ -1954,6 +2071,35 @@ API authentication. Do not mark the PR or CI run complete without verification.
 ### Phase 5 — Machine learning fundamentals and a local baseline
 
 **Typical duration:** 2–4 weeks
+
+#### First lab preparation — California housing (2026-12-08)
+
+The learner chose housing prices for a local regression exercise. Use
+scikit-learn's [California housing dataset](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_california_housing.html):
+20,640 census-block-group rows, eight numeric inputs, and a median house-value
+target in units of $100,000. These are area medians, not individual home sale
+prices. The loader downloads data on first use and caches it locally; internet
+access is required for that first fetch. No Google Cloud account, API, resource,
+or billing is needed.
+
+Required: existing Linux/WSL project environment, Python 3.13, uv, and internet
+for package installation and the first dataset fetch. Official setup:
+[Python downloads](https://www.python.org/downloads/),
+[uv installation](https://docs.astral.sh/uv/getting-started/installation/),
+and [uv projects](https://docs.astral.sh/uv/guides/projects/).
+From the project root, `python3.13 --version` should report 3.13.x and
+`uv --version` a version. In the new lab directory, initialize the per-lab
+project and add scikit-learn as specified below. Then
+`uv run python -c "import sklearn; print(sklearn.__version__)"` should print a
+version. A loader check with `fetch_california_housing()` should report
+`(20640, 8)` inputs and `(20640,)` targets. The first run downloads data.
+Optional: VS Code and marimo for exploration; neither is needed for the first
+baseline calculation. Save neither downloaded cache data nor credentials to Git.
+
+First task: define the prediction as median value for a census block group,
+identify the available inputs, and calculate a constant training-set median
+baseline on a held-out test split. Choose and explain MAE before fitting a
+more complex model. Keep the split and random seed fixed for repeatability.
 
 **Learn**
 
@@ -1968,8 +2114,9 @@ API authentication. Do not mark the PR or CI run complete without verification.
 
 **Do**
 
-- [ ] Choose a small public or synthetic dataset from a few candidate exercises;
-  this is a learning choice, not the final capstone commitment.
+- [x] Choose a small public or synthetic dataset from a few candidate exercises;
+  this is a learning choice, not the final capstone commitment. Learner chose
+  housing prices on 2026-12-08; California housing supplies the first lab.
 - [ ] Define a simple baseline before trying a more complex model.
 - [ ] In the new ML lab folder, run `uv init --bare --python 3.13` to start a
   project, then `uv add scikit-learn`. This records the dependency in
